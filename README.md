@@ -3,8 +3,7 @@
 Nachrüstmodul gegen unnötige Abtauzyklen der Daikin-Außeneinheit **ARXD 25/35** (Innengerät ATXD) im Heizbetrieb.
 
 > **Status:** Version 0.1. Eine erste Kleinserie ist gefertigt, die Inbetriebnahme an der Anlage steht aus.
-> Dieses Repository informiert über Funktion und Bedienung. Fertigungsdaten und Firmware werden derzeit nicht
-> veröffentlicht.
+> Dieses Repository informiert über Funktion und Bedienung.
 
 ## Das Problem
 
