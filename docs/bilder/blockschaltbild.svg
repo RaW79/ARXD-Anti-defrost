@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 820" width="1400" height="820" font-family="Segoe UI, system-ui, sans-serif">
+  <title>ARXD Anti-defrost – vereinfachtes Blockschaltbild</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#3b4754"/>
+    </marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1d5fa8"/>
+    </marker>
+  </defs>
+  <rect width="1400" height="820" fill="#ffffff"/>
+  <text x="40" y="52" font-size="28" font-weight="700" fill="#17202a">ARXD Anti-defrost – vereinfachtes Blockschaltbild</text>
+
+  <!-- Daikin side -->
+  <rect x="40" y="110" width="250" height="150" rx="12" fill="#eef1f4" stroke="#8a96a3" stroke-width="2"/>
+  <text x="165" y="150" font-size="19" font-weight="700" text-anchor="middle" fill="#17202a">Fühler-Kabelbaum</text>
+  <text x="165" y="178" font-size="15" text-anchor="middle" fill="#3b4754">3 Fühler, Original-Stecker S90</text>
+  <text x="165" y="202" font-size="15" text-anchor="middle" fill="#3b4754">(Verdampfer und</text>
+  <text x="165" y="224" font-size="15" text-anchor="middle" fill="#3b4754">2 weitere Fühler)</text>
+
+  <rect x="40" y="560" width="250" height="190" rx="12" fill="#eef1f4" stroke="#8a96a3" stroke-width="2"/>
+  <text x="165" y="600" font-size="19" font-weight="700" text-anchor="middle" fill="#17202a">Daikin-Platine</text>
+  <text x="165" y="628" font-size="15" text-anchor="middle" fill="#3b4754">Außengerät ARXD</text>
+  <text x="165" y="660" font-size="15" text-anchor="middle" fill="#3b4754">Buchse S90 (Fühler, 5 V)</text>
+  <text x="165" y="684" font-size="15" text-anchor="middle" fill="#3b4754">Buchse S50 (GND)</text>
+  <text x="165" y="722" font-size="13" text-anchor="middle" fill="#c25a00" font-weight="600">GND = Netzpotential</text>
+
+  <!-- Mini -->
+  <rect x="360" y="90" width="620" height="680" rx="16" fill="#f5f8fc" stroke="#1d5fa8" stroke-width="2.5"/>
+  <text x="380" y="124" font-size="21" font-weight="700" fill="#1d5fa8">Mini</text>
+  <text x="440" y="124" font-size="15" fill="#3b4754">sitzt im Außengerät, versorgt aus der Daikin-5V</text>
+
+  <rect x="400" y="150" width="250" height="140" rx="10" fill="#ffffff" stroke="#3b4754" stroke-width="2"/>
+  <text x="525" y="186" font-size="18" font-weight="700" text-anchor="middle" fill="#17202a">Umschaltung</text>
+  <text x="525" y="212" font-size="14" text-anchor="middle" fill="#3b4754">Halbleiter-Relais</text>
+  <text x="525" y="240" font-size="14" text-anchor="middle" fill="#3b4754">stromlos = Originalzustand</text>
+  <text x="525" y="262" font-size="14" text-anchor="middle" fill="#3b4754">(Fühler direkt zur Daikin)</text>
+
+  <rect x="400" y="350" width="250" height="120" rx="10" fill="#ffffff" stroke="#3b4754" stroke-width="2"/>
+  <text x="525" y="388" font-size="18" font-weight="700" text-anchor="middle" fill="#17202a">Fühler-Emulation</text>
+  <text x="525" y="414" font-size="14" text-anchor="middle" fill="#3b4754">D/A-Wandler, geregelt auf</text>
+  <text x="525" y="436" font-size="14" text-anchor="middle" fill="#3b4754">den Wert, den die Daikin sieht</text>
+
+  <rect x="700" y="150" width="250" height="320" rx="10" fill="#ffffff" stroke="#3b4754" stroke-width="2"/>
+  <text x="825" y="188" font-size="18" font-weight="700" text-anchor="middle" fill="#17202a">Mikrocontroller</text>
+  <text x="825" y="212" font-size="14" text-anchor="middle" fill="#3b4754">ATmega32U4</text>
+  <text x="825" y="250" font-size="14" text-anchor="middle" fill="#3b4754">misst echten Fühler,</text>
+  <text x="825" y="272" font-size="14" text-anchor="middle" fill="#3b4754">Daikin-Wert und die</text>
+  <text x="825" y="294" font-size="14" text-anchor="middle" fill="#3b4754">2 weiteren Fühler</text>
+  <text x="825" y="330" font-size="14" text-anchor="middle" fill="#3b4754">Regelung: Maximum</text>
+  <text x="825" y="352" font-size="14" text-anchor="middle" fill="#3b4754">der letzten Minuten</text>
+
+  <rect x="400" y="530" width="250" height="120" rx="10" fill="#ffffff" stroke="#3b4754" stroke-width="2"/>
+  <text x="525" y="568" font-size="18" font-weight="700" text-anchor="middle" fill="#17202a">Watchdog</text>
+  <text x="525" y="594" font-size="14" text-anchor="middle" fill="#3b4754">ohne Lebenszeichen der</text>
+  <text x="525" y="616" font-size="14" text-anchor="middle" fill="#3b4754">Firmware → Originalzustand</text>
+
+  <rect x="700" y="530" width="250" height="120" rx="10" fill="#ffffff" stroke="#3b4754" stroke-width="2"/>
+  <text x="825" y="568" font-size="18" font-weight="700" text-anchor="middle" fill="#17202a">Schalter SW1</text>
+  <text x="825" y="594" font-size="14" text-anchor="middle" fill="#3b4754">ON = Normalbetrieb</text>
+  <text x="825" y="616" font-size="14" text-anchor="middle" fill="#3b4754">OFF = immer Originalzustand</text>
+
+  <text x="400" y="712" font-size="14" fill="#3b4754">Anschlüsse: Fühler-Kabelbaum · Kabel zu S90 · S50 durchgeschleift (GND) · Addon · USB (nur am Tisch)</text>
+
+  <!-- Addon -->
+  <rect x="1050" y="150" width="310" height="320" rx="16" fill="#f5f8fc" stroke="#1d5fa8" stroke-width="2.5" stroke-dasharray="8 5"/>
+  <text x="1205" y="188" font-size="19" font-weight="700" text-anchor="middle" fill="#1d5fa8">WLAN-Addon (optional)</text>
+  <text x="1205" y="214" font-size="14" text-anchor="middle" fill="#3b4754">ESP32-C3</text>
+  <text x="1205" y="252" font-size="14" text-anchor="middle" fill="#3b4754">Weboberfläche, MQTT</text>
+  <text x="1205" y="276" font-size="14" text-anchor="middle" fill="#3b4754">Einstellungen der Regelung</text>
+  <text x="1205" y="300" font-size="14" text-anchor="middle" fill="#3b4754">Firmware-Updates (Addon und Mini)</text>
+  <text x="1205" y="338" font-size="14" text-anchor="middle" fill="#3b4754">Strombegrenzung aus der</text>
+  <text x="1205" y="360" font-size="14" text-anchor="middle" fill="#3b4754">Daikin-5V</text>
+  <text x="1205" y="430" font-size="13" text-anchor="middle" fill="#5b6875">Die Mini arbeitet auch ohne Addon.</text>
+
+  <rect x="1050" y="560" width="310" height="110" rx="12" fill="#eef1f4" stroke="#8a96a3" stroke-width="2"/>
+  <text x="1205" y="600" font-size="18" font-weight="700" text-anchor="middle" fill="#17202a">Heimnetz</text>
+  <text x="1205" y="628" font-size="14" text-anchor="middle" fill="#3b4754">Browser · MQTT-Broker</text>
+  <text x="1205" y="650" font-size="13" text-anchor="middle" fill="#5b6875">keine Cloud</text>
+
+  <!-- connections -->
+  <path d="M290,185 L400,185" stroke="#3b4754" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+  <text x="300" y="175" font-size="13" fill="#3b4754">Fühler</text>
+  <path d="M400,255 L330,255 L330,600 L292,600" stroke="#3b4754" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+  <text x="318" y="470" font-size="13" fill="#3b4754" transform="rotate(-90 318 470)">zur Daikin (S90)</text>
+  <path d="M480,350 L480,292" stroke="#3b4754" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+  <path d="M700,410 L652,410" stroke="#3b4754" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+  <path d="M700,200 L652,200" stroke="#3b4754" stroke-width="2.5" fill="none" marker-start="url(#a)"/>
+  <text x="660" y="190" font-size="12" fill="#3b4754">misst</text>
+  <path d="M760,470 L760,515 L620,515 L620,528" stroke="#3b4754" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+  <path d="M560,530 L560,505 L668,505 L668,245 L652,245" stroke="#3b4754" stroke-width="2" fill="none" stroke-dasharray="5 4" marker-end="url(#a)"/>
+  <path d="M700,620 L684,620 L684,270 L652,270" stroke="#3b4754" stroke-width="2" fill="none" stroke-dasharray="5 4" marker-end="url(#a)"/>
+  <path d="M950,310 L1048,310" stroke="#1d5fa8" stroke-width="2.5" fill="none" marker-end="url(#ab)" marker-start="url(#ab)"/>
+  <text x="958" y="296" font-size="13" fill="#1d5fa8">Messwerte,</text>
+  <text x="958" y="332" font-size="13" fill="#1d5fa8">Befehle,</text>
+  <text x="958" y="350" font-size="13" fill="#1d5fa8">Update</text>
+  <path d="M1205,470 L1205,558" stroke="#1d5fa8" stroke-width="2.5" fill="none" marker-end="url(#ab)" marker-start="url(#ab)"/>
+  <text x="1215" y="520" font-size="13" fill="#1d5fa8">WLAN</text>
+  <path d="M292,700 L360,700" stroke="#3b4754" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+  <text x="296" y="690" font-size="12" fill="#3b4754">5 V, GND</text>
+</svg>
