@@ -14,8 +14,9 @@ Version 0.1, Stand 2026-11-30. Gilt für Mini v0.1 und WLAN-Addon v0.1.
   Daikin entladen sich).
 - Mini und Addon nur in ihren **geschlossenen Gehäusen** betreiben. Keine Verbindung zu Metallteilen oder
   zum Gehäuse der Wärmepumpe.
-- **USB an der Mini** und die **Flash-Schnittstelle des Addons** nur am Tisch benutzen, nie im
-  eingebauten Zustand.
+- **USB an der Mini** nur am Tisch oder im eingebauten Zustand **ausschließlich über eine galvanische
+  USB-Trennung** (z. B. ADuM3160), siehe Abschnitt 5a. Ohne Trennung besteht **Lebensgefahr**.
+- Die **Flash-Schnittstelle des Addons** nur am Tisch benutzen, nie im eingebauten Zustand.
 - Eingriffe in die Anlage können Garantie oder Gewährleistung beeinträchtigen. Nutzung auf eigene
   Verantwortung.
 
@@ -80,6 +81,23 @@ der Daikin-Platine stecken. Danach ist die Anlage im Auslieferungszustand.
 | kurzer Blitz alle 2 s | Originalzustand (Bypass) |
 | dauerhaft an | Emulation aktiv |
 | schnelles Blinken | Fehler, z. B. Fühler nicht angeschlossen |
+
+## 5a. Betrieb ohne WLAN-Addon
+
+Ohne Addon arbeitet die Mini mit ihren **festen Einstellungen**: dem Werksstandard (Schwelle 1,0 °C,
+Pufferzeit 21 min, Hysterese 0 K) bzw. den zuletzt gespeicherten Werten. Für den normalen Betrieb ist
+nichts weiter nötig.
+
+Änderungen ohne Addon sind über die **USB-Buchse** der Mini möglich, erfordern aber **Detailkenntnis**
+(serielle Befehle) und sind nicht Teil dieses Handbuchs.
+
+> ⚠️ **Lebensgefahr:** Die Mini liegt im eingebauten Zustand auf Netzpotential. Ein USB-Kabel verbindet
+> dieses Potential direkt mit dem angeschlossenen Rechner und dessen Gehäuse. Im eingebauten Zustand darf
+> USB **nur über eine galvanische USB-Trennung** (z. B. ein Modul mit ADuM3160) angeschlossen werden.
+> Auch dann bleiben Mini, Trennmodul-Eingangsseite und Kabel bis zum Trennmodul berührungsgefährlich.
+> Ohne Trennung nur am Tisch, mit der Mini **nicht** an der Daikin.
+
+Für Einstellungen im laufenden Betrieb ist das WLAN-Addon vorgesehen.
 
 ## 6. WLAN-Addon
 

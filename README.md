@@ -40,6 +40,11 @@ Sicherheit steht dabei an erster Stelle:
 Das eigentliche Modul. Es wird aus der 5-V-Versorgung der Daikin-Fühler gespeist (ca. 20–25 mA) und arbeitet
 eigenständig, auch ohne WLAN. Platine 64 × 50 mm.
 
+**Ohne WLAN-Addon** läuft die Mini mit ihren festen Einstellungen (Werksstandard bzw. zuletzt gespeicherte
+Werte). Änderungen über die USB-Buchse sind möglich, erfordern aber Detailkenntnis und im eingebauten Zustand
+zwingend eine **galvanische USB-Trennung, z. B. mit einem ADuM3160**. Ohne Trennung besteht **Lebensgefahr**,
+weil die Mini auf Netzpotential liegt. Für Einstellungen im Betrieb ist das WLAN-Addon vorgesehen.
+
 ![Mini](docs/bilder/mini_platine.png)
 
 Gehäuse aus Kunstharz (3D-Druck), Kabelausgänge unten, Warnhinweis auf dem Deckel:
@@ -77,7 +82,8 @@ Die Regelung basiert auf dem Prinzip aus
 - **Die Masse der Daikin-Platine liegt auf Netzpotential.** Mini und Addon sind im eingebauten Zustand
   **nicht berührungssicher**. Sie werden nur in den geschlossenen, isolierenden Gehäusen betrieben.
 - Einbau und Ausbau nur bei **spannungsfreier Anlage**.
-- USB an der Mini und die Flash-Schnittstelle des Addons **nur am Tisch**, nie im eingebauten Zustand.
+- USB an der Mini im eingebauten Zustand **nur über eine galvanische USB-Trennung** (z. B. ADuM3160).
+- Die Flash-Schnittstelle des Addons **nur am Tisch**, nie im eingebauten Zustand.
 - Eingriffe in die Anlage können Garantie oder Gewährleistung beeinträchtigen. Nutzung auf eigene
   Verantwortung, ohne Gewähr.
 
