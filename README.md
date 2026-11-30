@@ -49,8 +49,7 @@ Gehäuse aus Kunstharz (3D-Druck), Kabelausgänge unten, Warnhinweis auf dem Dec
 ### WLAN-Addon (optional)
 
 Wird per Kabel an die Mini gesteckt. Es zeigt alle Messwerte an, erlaubt Einstellungen und Firmware-Updates
-und sendet die Daten per MQTT. Es gibt keine Cloud, und Home Assistant ist nicht nötig. Platine 56 × 42 mm.
-Das Gehäuse ist noch in Arbeit.
+und sendet die Daten per MQTT. Platine 56 × 42 mm.
 
 ![WLAN-Addon](docs/bilder/addon_platine.png)
 
