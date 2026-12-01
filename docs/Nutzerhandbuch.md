@@ -121,8 +121,10 @@ Es liegt ebenfalls auf Netzpotential und gehört in sein geschlossenes Gehäuse.
 ![Status](bilder/webui_1_status.png)
 
 - **Betriebszustand:** Emulation, Originalzustand (Bypass) oder Fehler, mit kurzer Erklärung.
-- **Fühler:** echter Verdampfer, der Wert, den die Daikin sieht, und die beiden weiteren Fühler am
-  Kabelbaum (Außenluft und Heißgas, Zuordnung **[offen]**).
+- **Fühler** in der Reihenfolge der Pins am Stecker S90: Außenluft (Pin 1-2), Verdampfer (Pin 3-4, echter
+  Wert und der Wert, den die Daikin sieht), Heißgas/Druckrohr (Pin 5-6). Die Namen sind nach Daikin-Handbuch
+  vorbelegt und unter „System“ änderbar. Die Zuordnung von Pin 1-2 und 5-6 ist vermutet: Der Heißgasfühler
+  wird bei laufendem Verdichter deutlich wärmer als außen.
 - **Verlauf** der letzten Stunden.
 - **Bypass für 2 Stunden:** Die Daikin sieht für 2 h den echten Fühler, danach läuft die Automatik
   von selbst weiter.
