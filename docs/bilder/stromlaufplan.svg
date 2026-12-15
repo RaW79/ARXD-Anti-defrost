@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="1010" viewBox="0 0 1220 1010" font-family="Segoe UI, Arial, sans-serif" font-size="14">
+<defs>
+  <g id="gnd" stroke="#222" stroke-width="2" fill="none"><path d="M0 0 v8 M-10 8 h20 M-6 12 h12 M-2 16 h4"/></g>
+  <g id="led" stroke="#222" stroke-width="2" fill="#fff">
+    <path d="M0 -12 L0 12 L32 0 Z"/><path d="M32 -12 V12" fill="none"/>
+    <path d="M14 -16 l8 -10 M18 -26 h4 v4 M24 -12 l8 -10 M28 -22 h4 v4" fill="none" stroke-width="1.5"/>
+  </g>
+</defs>
+<rect width="1220" height="1010" fill="#fff"/>
+<text x="40" y="42" font-size="22" font-weight="600" fill="#1b2330">ARXD Anti-defrost – Stromlaufplan der Mini</text>
+
+<g stroke="#222" stroke-width="2" fill="none">
+  <!-- Versorgung der Fuehler aus der Daikin -->
+  <path d="M120 110 H1140 V180"/>
+  <!-- echter Fuehler -->
+  <path d="M200 110 V170 M200 250 V300"/>
+  <rect x="188" y="170" width="24" height="80" fill="#fff"/>
+  <path d="M166 262 H176 L224 158"/>
+  <!-- K1 Oeffner: Fuehler -> Daikin -->
+  <path d="M200 300 H380 M440 278 V300 H900"/>
+  <path d="M380 300 L447 275"/>
+  <!-- K3 Schliesser + Messlast -->
+  <path d="M200 300 V385 M200 445 L180 390 M200 445 V480 M200 550 V580"/>
+  <rect x="188" y="480" width="24" height="70" fill="#fff"/>
+  <!-- Messung echter Fuehler -->
+  <path d="M300 300 V620 H320 M380 620 H480 M430 620 V650 M415 650 H445 M415 660 H445 M430 660 V675"/>
+  <rect x="320" y="608" width="60" height="24" fill="#fff"/>
+  <!-- K2 Schliesser: D/A-Wandler -> Daikin -->
+  <path d="M800 300 V335 M800 395 L780 340 M800 395 V435 H740 M680 435 H600"/>
+  <rect x="680" y="423" width="60" height="24" fill="#fff"/>
+  <!-- Messung Daikin-Eingang -->
+  <path d="M850 300 V680 H840 M800 680 H760 M780 680 V700 M765 700 H795 M765 710 H795 M780 710 V722"/>
+  <rect x="800" y="668" width="40" height="24" fill="#fff"/>
+  <!-- I2C -->
+  <path d="M540 470 V560"/>
+  <!-- Takt -> Ladungspumpe -> Transistor -->
+  <path d="M620 720 V750 M620 794 V900 H690"/>
+  <!-- Ansteuerkette der Relais -->
+  <path d="M60 860 H100 M160 860 H200 M232 860 H280 M312 860 H360 M392 860 H440 M440 860 L500 857 M500 860 H720 V885 H700"/>
+  <rect x="100" y="848" width="60" height="24" fill="#fff"/>
+  <!-- Transistor -->
+  <path d="M690 880 V920 M700 876 V924 M700 915 H720 V950"/>
+  <!-- UART -->
+  <path d="M760 600 H900" stroke="#1f5fa8"/>
+</g>
+<g fill="#222">
+  <circle cx="200" cy="300" r="4"/><circle cx="300" cy="300" r="4"/><circle cx="800" cy="300" r="4"/><circle cx="850" cy="300" r="4"/>
+  <circle cx="430" cy="620" r="4"/><circle cx="780" cy="680" r="4"/><circle cx="980" cy="300" r="4"/>
+  <circle cx="200" cy="110" r="4"/><circle cx="440" cy="860" r="3"/><circle cx="500" cy="860" r="3"/>
+</g>
+<use href="#gnd" x="200" y="580"/><use href="#gnd" x="430" y="675"/><use href="#gnd" x="780" y="722"/>
+<use href="#gnd" x="720" y="950"/><use href="#gnd" x="980" y="410"/>
+<use href="#led" x="200" y="860"/><use href="#led" x="280" y="860"/><use href="#led" x="360" y="860"/>
+
+<!-- Daikin-Platine -->
+<rect x="900" y="180" width="280" height="260" rx="8" fill="#f2f4f7" stroke="#8a94a3" stroke-width="2" stroke-dasharray="7 5"/>
+<g stroke="#222" stroke-width="2" fill="none">
+  <path d="M900 300 H1040 M980 300 V320 M980 390 V410"/>
+  <rect x="968" y="320" width="24" height="70" fill="#fff"/>
+  <rect x="1040" y="280" width="90" height="40" fill="#fff"/>
+</g>
+<text x="912" y="204" font-weight="600" fill="#333">Daikin-Platine (unverändert)</text>
+<text x="1085" y="305" text-anchor="middle">ADC</text>
+<text x="1000" y="352">Eingangs-</text><text x="1000" y="369">widerstand</text>
+<text x="1130" y="170" text-anchor="end" fill="#555">5 V</text>
+<text x="912" y="432" fill="#b45309">GND liegt auf Netzpotential</text>
+
+<!-- Beschriftungen -->
+<text x="120" y="98" fill="#555">+5 V Fühlerversorgung (aus der Daikin)</text>
+<text x="170" y="200" text-anchor="end">Verdampfer-</text><text x="170" y="217" text-anchor="end">Fühler (NTC)</text>
+<text x="232" y="168" font-size="18">ϑ</text>
+<text x="412" y="266" text-anchor="middle" font-weight="600">K1 Öffner</text>
+<text x="600" y="290" text-anchor="middle" fill="#555">Original-Weg: Fühler direkt zur Daikin</text>
+<text x="175" y="420" text-anchor="end" font-weight="600">K3 Schließer</text>
+<text x="175" y="500" text-anchor="end">Messlast,</text><text x="175" y="517" text-anchor="end">ersetzt den Daikin-</text><text x="175" y="534" text-anchor="end">Eingang bei</text><text x="175" y="551" text-anchor="end">Emulation</text>
+<text x="350" y="598" text-anchor="middle" fill="#555">Filter</text>
+<text x="776" y="372" text-anchor="end" font-weight="600">K2 Schließer</text>
+<text x="540" y="440" text-anchor="middle" font-weight="600">D/A-Wandler</text>
+<rect x="480" y="400" width="120" height="70" fill="none" stroke="#222" stroke-width="2"/>
+<text x="548" y="520">I²C</text>
+<text x="710" y="415" text-anchor="middle" fill="#555">Ersatzwert</text>
+
+<rect x="480" y="560" width="280" height="160" rx="6" fill="#eef4fb" stroke="#1f5fa8" stroke-width="2"/>
+<text x="620" y="588" text-anchor="middle" font-weight="600">Mikrocontroller</text>
+<text x="620" y="634" text-anchor="middle">misst echten Fühler</text>
+<text x="620" y="652" text-anchor="middle">und Daikin-Eingang,</text>
+<text x="620" y="670" text-anchor="middle">gibt den Ersatzwert vor</text>
+<text x="620" y="700" text-anchor="middle" fill="#555">Regelschleife erzeugt Takt</text>
+
+<rect x="550" y="750" width="140" height="44" rx="4" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="620" y="777" text-anchor="middle">Ladungspumpe</text>
+<text x="630" y="742" fill="#555" font-size="12">Takt ≈ 50 Hz</text>
+<text x="730" y="900">Schalt-</text><text x="730" y="917">transistor</text>
+<text x="625" y="895" fill="#555" font-size="12">Gate</text>
+
+<text x="60" y="848" fill="#555">+5 V</text>
+<text x="216" y="898" text-anchor="middle" font-weight="600">K1</text>
+<text x="296" y="898" text-anchor="middle" font-weight="600">K2</text>
+<text x="376" y="898" text-anchor="middle" font-weight="600">K3</text>
+<text x="470" y="838" text-anchor="middle" font-weight="600">SW1 (ON)</text>
+<text x="60" y="930" fill="#555">Steuerseite der drei Halbleiter-Relais, in Reihe geschaltet</text>
+
+<rect x="900" y="560" width="280" height="90" rx="8" fill="#fff" stroke="#1f5fa8" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="1040" y="590" text-anchor="middle" font-weight="600" fill="#1f5fa8">WLAN-Addon (optional)</text>
+<text x="1040" y="612" text-anchor="middle">Weboberfläche, MQTT, Updates</text>
+<text x="1040" y="632" text-anchor="middle" fill="#555">Mini arbeitet auch ohne</text>
+<text x="830" y="592" text-anchor="middle" fill="#1f5fa8" font-size="12">UART</text>
+
+<!-- Legende -->
+<rect x="820" y="700" width="360" height="270" rx="8" fill="#fafafa" stroke="#ccc"/>
+<text x="836" y="726" font-weight="600">Funktion</text>
+<text x="836" y="752"><tspan font-weight="600">Stromlos, Reset, kein Takt:</tspan></text>
+<text x="836" y="770">Transistor sperrt, K1 zu, K2/K3 offen.</text>
+<text x="836" y="788">Die Daikin sieht den echten Fühler.</text>
+<text x="836" y="816"><tspan font-weight="600">Emulation:</tspan> Regelschleife taktet,</text>
+<text x="836" y="834">Ladungspumpe hält das Gate, K1 offen,</text>
+<text x="836" y="852">K2 legt den Ersatzwert an die Daikin,</text>
+<text x="836" y="870">K3 belastet den echten Fühler weiter.</text>
+<text x="836" y="898"><tspan font-weight="600">Watchdog:</tspan> Bleibt der Takt aus, entlädt</text>
+<text x="836" y="916">sich das Gate in ca. 2 s → Originalzustand.</text>
+<text x="836" y="944"><tspan font-weight="600">SW1 OFF:</tspan> Kette unterbrochen,</text>
+<text x="836" y="962">immer Originalzustand.</text>
+</svg>

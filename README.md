@@ -24,6 +24,8 @@ durchgereicht, und sobald es wärmer wird oder eine Abtauung läuft, sieht die D
 
 ![Blockschaltbild](docs/bilder/blockschaltbild.png)
 
+![ARXD Anti-defrost – Stromlaufplan der Mini](docs/bilder/stromlaufplan.png)
+
 Sicherheit steht dabei an erster Stelle:
 
 - **Stromlos ist Originalzustand.** Die Umschaltung erfolgt über Halbleiter-Relais. Ohne Versorgung,
