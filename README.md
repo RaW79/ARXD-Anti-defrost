@@ -2,8 +2,12 @@
 
 Nachrüstmodul gegen unnötige Abtauzyklen der Daikin-Außeneinheit **ARXD 25/35** (Innengerät ATXD) im Heizbetrieb.
 
-> **Status:** Version 0.1. Eine erste Kleinserie ist gefertigt, die Inbetriebnahme an der Anlage steht aus.
+> **Status (Dezember 2026):** Hardware v0.1, Firmware Mini 0.1.6 und WLAN-Addon 0.1.3. Eine erste
+> Kleinserie ist gefertigt, beide Platinen laufen am Tisch. Der Feldtest an der Anlage steht aus.
 > Dieses Repository informiert über Funktion und Bedienung.
+>
+> **Keine Plug-&-Play-Lösung.** Das Modul greift in die Regelung der Außeneinheit ein. Es ist für Nutzer
+> gedacht, die ihre Anlage beobachten und die Werte selbst beurteilen können.
 
 ## Das Problem
 
@@ -32,6 +36,20 @@ Sicherheit steht dabei an erster Stelle:
 - Es wird nichts an der Daikin-Platine verändert oder gelötet. Alle Verbindungen sind gesteckt, der
   Rückbau ist jederzeit möglich.
 
+## Betriebsarten
+
+| Betriebsart | Was die Daikin sieht | Wofür |
+|---|---|---|
+| **Nur messen** (ab Werk) | immer den echten Fühler | Zuerst einige Tage das Abtauverhalten der eigenen Anlage aufzeichnen |
+| **Emulation** | das Maximum der letzten Minuten (Standard 21 min), über der Schwelle den echten Fühler | Unnötige Abtauungen unterdrücken |
+| **Emulation auf Zeit** | wie Emulation, für 1 bis 1440 min, danach wieder nur messen | Die Emulation ausprobieren, ohne danebenzustehen |
+| **Bypass auf Zeit** | den echten Fühler für 1 bis 1440 min, danach wieder Emulation | Vergleich mit dem Werkszustand |
+| **Manuelle Abtauung** (Alpha) | einen langsam abgesenkten Wert, bis die Daikin selbst abtaut | Abtauung von Hand anstoßen, auf eigene Gefahr |
+
+Alle Wechsel zwischen echtem und emuliertem Wert laufen **ohne Sprung**: Der Wert wird in höchstens
+etwa 2 Minuten nachgeführt. Nur wenn eine Abtauung beginnt, sieht die Daikin sofort den echten Fühler.
+Timer und Abläufe steuert die Mini selbst, sie laufen auch weiter, wenn das WLAN ausfällt.
+
 ## Komponenten
 
 ### Mini
@@ -57,15 +75,30 @@ und sendet die Daten per MQTT. Platine 56 × 42 mm.
 
 ![WLAN-Addon](docs/bilder/addon_platine.png)
 
-## Weboberfläche (Entwurf)
+## Weboberfläche
+
+Die Bilder zeigen die Oberfläche der Firmware 0.1.3 mit Beispielwerten.
 
 | Status | Regelung |
 |---|---|
 | ![Status](docs/bilder/webui_1_status.png) | ![Regelung](docs/bilder/webui_2_regelung.png) |
 
-| System | Anmeldung |
+| System | Manuelle Abtauung (Alpha) |
 |---|---|
-| ![System](docs/bilder/webui_3_system.png) | ![Anmeldung](docs/bilder/webui_4_anmeldung.png) |
+| ![System](docs/bilder/webui_3_system.png) | ![Manuelle Abtauung](docs/bilder/webui_6_manuelle_abtauung.png) |
+
+Die Oberfläche ist durch ein eigenes Passwort geschützt, nach 5 Minuten ohne Bedienung ist eine neue
+Anmeldung nötig.
+
+## MQTT
+
+Das Addon sendet alle Messwerte per MQTT, standardmäßig nur lesend. Für eigene Auswertungen wichtig: Es wird
+immer der Wert mitgesendet, **den die Daikin tatsächlich sieht**, dazu der echte Fühler, die Betriebsart und
+jede erkannte Abtauung mit Dauer und Höchsttemperatur. Ein eigenes Topic meldet „Abtauung läuft“, damit kann
+z. B. eine Shelly ein eigenes, zugelassenes Gerät schalten. Die Platine selbst schaltet
+keine Netzspannung.
+
+Topics, Felder und Befehle: **[docs/MQTT.md](docs/MQTT.md)**
 
 ## Nutzerhandbuch
 

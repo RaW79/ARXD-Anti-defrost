@@ -1,6 +1,6 @@
 # Nutzerhandbuch ARXD Anti-defrost
 
-Version 0.1, Stand 2026-11-30. Gilt für Mini v0.1 und WLAN-Addon v0.1.
+Stand 2026-12-15. Gilt für die Hardware v0.1 mit Mini-Firmware 0.1.6 und Addon-Firmware 0.1.3.
 
 > Die Version 0.1 ist an der Anlage noch nicht erprobt. Angaben, die erst bei der Inbetriebnahme
 > festgelegt werden, sind mit **[offen]** markiert.
@@ -85,7 +85,7 @@ der Daikin-Platine stecken. Danach ist die Anlage im Auslieferungszustand.
 ## 5a. Betrieb ohne WLAN-Addon
 
 Ohne Addon arbeitet die Mini mit ihren **festen Einstellungen**: dem Werksstandard (Schwelle 1,0 °C,
-Pufferzeit 21 min, Hysterese 0 K) bzw. den zuletzt gespeicherten Werten. Für den normalen Betrieb ist
+Pufferzeit 21 min) bzw. den zuletzt gespeicherten Werten. Für den normalen Betrieb ist
 nichts weiter nötig.
 
 Änderungen ohne Addon sind über die **USB-Buchse** der Mini möglich, erfordern aber **Detailkenntnis**
@@ -109,12 +109,15 @@ Es liegt ebenfalls auf Netzpotential und gehört in sein geschlossenes Gehäuse.
 
 ### Ersteinrichtung
 
-1. Nach dem Einschalten öffnet das Addon einen eigenen WLAN-Hotspot. **[offen: Name des Hotspots]**
-2. Mit dem Handy oder Laptop verbinden und die Einrichtungsseite öffnen. **[offen: Adresse]**
-3. Heim-WLAN auswählen und das Passwort eingeben.
-4. **Ein eigenes Passwort für die Weboberfläche festlegen.** Ohne Passwort geht es nicht weiter.
-5. Das Addon verbindet sich mit dem Heim-WLAN. Danach ist die Weboberfläche im Heimnetz erreichbar.
-   **[offen: Adresse/Name im Heimnetz]**
+1. Anlage einschalten. Das Addon öffnet einen eigenen WLAN-Hotspot **`ARXD-XXXX`** (XXXX = letzte vier
+   Stellen der Gerätekennung). Er ist offen und nimmt höchstens zwei Geräte an.
+2. Mit dem Handy oder Laptop verbinden und **`http://192.168.4.1`** öffnen.
+3. **Ein eigenes Passwort für die Weboberfläche festlegen.** Ohne Passwort geht es nicht weiter. Das geht nur
+   in den ersten 15 Minuten nach dem Einschalten. Ist die Zeit abgelaufen, die Anlage aus- und wieder einschalten.
+4. Auf der Seite „System“ das Heim-WLAN eintragen und speichern.
+5. Das Addon verbindet sich mit dem Heim-WLAN. Die Adresse im Heimnetz zeigt der Router, das Addon meldet sich
+   dort als `arxd-XXXX`. Findet es das Heim-WLAN nicht, öffnet es nach dem Einschalten für höchstens 30 Minuten
+   wieder den Hotspot.
 
 ### Seite „Status“
 
@@ -126,8 +129,8 @@ Es liegt ebenfalls auf Netzpotential und gehört in sein geschlossenes Gehäuse.
   vorbelegt und unter „System“ änderbar. Die Zuordnung von Pin 1-2 und 5-6 ist vermutet: Der Heißgasfühler
   wird bei laufendem Verdichter deutlich wärmer als außen.
 - **Verlauf** der letzten Stunden.
-- **Bypass für 2 Stunden:** Die Daikin sieht für 2 h den echten Fühler, danach läuft die Automatik
-  von selbst weiter.
+- **Auf Zeit:** Läuft ein Bypass oder eine Emulation auf Zeit, zeigt die Statusseite die Restzeit und einen
+  Knopf zum Beenden. Nach Ablauf steht dort 24 h lang ein Hinweis, wann der Timer geendet hat.
 
 ### Seite „Regelung“
 
@@ -135,15 +138,34 @@ Es liegt ebenfalls auf Netzpotential und gehört in sein geschlossenes Gehäuse.
 
 | Einstellung | Bereich | Werksstandard | Wirkung |
 |---|---|---|---|
-| Automatik | an / aus | an | aus = dauerhaft Originalzustand |
+| Automatik | an / aus | aus | aus = Originalzustand, nur messen. Erst einschalten, wenn die Messwerte einige Tage plausibel aussehen |
 | Schwelle | −10 … +5 °C | 1,0 °C | emuliert wird nur unterhalb |
 | Pufferzeit | 4 … 43 min | 21 min | so lange wird der wärmste Wert gehalten |
-| Hysterese | 0 … ca. 4 K | 0 K | gegen häufiges Umschalten |
-| Bypass auf Zeit | 30 min … 24 h | – | danach automatisch wieder Automatik, auch nach Stromausfall |
+| Bypass auf Zeit | 1 … 1440 min | – | nur bei Automatik an; danach automatisch wieder Automatik, auch nach Stromausfall |
+| Emulation auf Zeit | 1 … 1440 min | – | nur bei Automatik aus; danach automatisch zurück in den Werkszustand (Bypass), nach Stromausfall sofort |
 | Puffer leeren | – | – | füllt den Puffer mit dem aktuellen Wert |
 
-Der Werksstandard ist an jedem Regler markiert. Die Einstellungen werden in der Mini gespeichert und gelten
+Der Werksstandard steht unter jedem Feld. Die Einstellungen werden in der Mini gespeichert und gelten
 auch ohne WLAN. Die Grenzen sind fest in der Mini hinterlegt.
+
+#### Alpha: manuelle Abtauung (auf eigene Gefahr)
+
+![Manuelle Abtauung](bilder/webui_6_manuelle_abtauung.png)
+
+Standardmäßig ausgeblendet. Erst auf der Seite „System“ freischalten, dann erscheint die Karte auf der Seite
+„Regelung“. Mit „Abtauung anstoßen“ senkt die Mini den Wert, den die Daikin sieht, langsam ab (Standard 0,5 K/min,
+höchstens bis 8 K unter den echten Wert, nicht unter −15 °C), bis die Daikin selbst abtaut. Sobald der Tauscher
+wärmer wird, sieht die Daikin sofort den echten Fühler und beendet die Abtauung selbst. Reagiert sie nicht, geht
+der Wert nach 25 min ohne Sprung zurück. Den Ablauf steuert die Mini, auch wenn das WLAN ausfällt.
+
+Gestartet werden kann nur, wenn die Mini keinen Fehler meldet, die letzte Abtauung mindestens 20 min her ist
+und der Tauscher kälter als die Schwelle ist. Außentemperatur (höchstens 3 °C) und Wärmepumpenbetrieb sind
+zunächst nur Warnungen. Pflicht werden sie, wenn auf der Seite „System“ „Fühlerbelegung bestätigt“ angehakt ist.
+Das erst tun, wenn geprüft ist, welcher Fühler die Außenluft misst. Läuft gerade ein Bypass oder eine Emulation
+auf Zeit, läuft der Timer weiter. Nach der Abtauung gilt wieder, was er vorgibt.
+
+Die Werte sind unerprobte Startwerte aus dem Forum. Nur ausprobieren, wenn Sie danebenstehen und das Außengerät
+beobachten können. Nach jedem Versuch zeigt die Statusseite, ob und bei welchem Wert die Daikin reagiert hat.
 
 ### Seite „System“
 
@@ -156,11 +178,22 @@ auch ohne WLAN. Die Grenzen sind fest in der Mini hinterlegt.
 - **Fühler und Kalibrierung:** Namen und Kennwerte der Fühler, nur für die Anzeige in °C.
 - **Firmware-Updates** für Addon und Mini. Während eines Mini-Updates (ca. 30 s) sieht die Daikin den echten
   Fühler, die Einstellungen bleiben erhalten.
+- **Alpha: manuelle Abtauung:** freischalten (Standard: aus), „Fühlerbelegung bestätigt“, Absenkrate, Untergrenze,
+  Timeout und Freigabebedingungen.
 - **Passwort ändern.**
 
 ### MQTT-Daten
 
-**[offen: Topics und Datenformat werden mit der Addon-Firmware festgelegt]**
+| Topic | Inhalt |
+|---|---|
+| `<präfix>/state` | alle Messwerte als JSON, alle 5 s (einstellbar) |
+| `<präfix>/defrost` | `ON` / `OFF`: Abtauung läuft (retained, sofort bei Änderung) |
+| `<präfix>/event` | ein JSON je Abtauung (Beginn, Ende mit Dauer und Höchsttemperatur), je Wechsel der Betriebsart, je Timer, je manueller Abtauung (Start, Ergebnis mit dem Wert, bei dem die Daikin reagiert hat) und je Neustart der Mini |
+| `<präfix>/config` | Einstellungen der Mini (retained) |
+| `<präfix>/status` | `online` / `offline` |
+
+Wichtig für eigene Diagramme: `tSees` ist der Wert, den die Daikin tatsächlich sieht, `tEvap` der echte
+Fühler. Alle Felder, die Befehle und ein Beispiel-Skript für eine Shelly stehen in [MQTT.md](MQTT.md).
 
 ## 7. Passwort vergessen
 
