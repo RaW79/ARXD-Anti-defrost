@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARXD Anti-defrost (Demo)</title>
+<meta name="description" content="Bedienbare Demo der Weboberflaeche des ARXD Anti-defrost WLAN-Addons mit simulierten Daten: Status mit Verlauf, Regelung, Systemeinstellungen, Zeitraffer. Kein Geraet verbunden, keine Messwerte.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#edf0f3;color:#1d2430;font-size:15px}
+header{background:#1b2230;color:#fff}.hw{max-width:1040px;margin:auto;padding:14px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand b{font-size:19px;display:block}.brand span{font-size:12px;color:#c5cbd6}nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+nav button{background:none;border:0;color:#e8ebf0;padding:9px 15px;border-radius:7px;font-size:15px;cursor:pointer}nav button.on{background:#fff;color:#1b2230;font-weight:600}
+main{max-width:1040px;margin:auto;padding:22px 16px}h1{font-size:28px;margin:0 0 6px}h2{font-size:18px;margin:0 0 14px}
+.card{background:#fff;border-radius:12px;padding:22px 24px;margin-bottom:18px;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:18px}
+@media(max-width:800px){.grid2,.grid4{grid-template-columns:1fr 1fr}}@media(max-width:520px){.grid2,.grid4{grid-template-columns:1fr}}
+.grid2>.card,.grid4>.card{margin:0}.tile .l{font-size:13px;color:#4a5361}.tile .v{font-size:31px;font-weight:700;margin:12px 0 8px}.tile .s{font-size:12px;color:#5c6573}
+.hero{display:flex;gap:20px;align-items:center;flex-wrap:wrap}.hero .txt{flex:1;min-width:260px}.kick{font-size:12px;letter-spacing:.06em;color:#3e4756;font-weight:600}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;background:#1f5fa8;margin-right:8px}.hero h1{font-size:34px;margin:8px 0}
+.hero p{margin:0;line-height:1.55;color:#2c3440}.btns{display:flex;flex-direction:column;gap:10px;min-width:240px}
+button.b{border:1px solid #c3c9d2;background:#fff;color:#1d2430;padding:11px 18px;border-radius:9px;font-size:15px;cursor:pointer;font-weight:500}
+button.p{background:#1f5fa8;border-color:#1f5fa8;color:#fff;font-weight:600}button.d{border-color:#b3261e;color:#b3261e}button:disabled{opacity:.5}
+a.lk{color:#1f5fa8;cursor:pointer;text-decoration:underline}
+table.kv{width:100%;border-collapse:collapse}table.kv td{padding:6px 0;vertical-align:top}table.kv td:last-child{text-align:right;font-weight:600}
+table.kv td:first-child{color:#4a5361}.ok{color:#1d7a3a}.warn{color:#b05a00}.bad{color:#b3261e}
+label{display:block;font-size:13px;font-weight:600;margin:12px 0 6px}input[type=text],input[type=password],input[type=number],select{width:100%;padding:10px 12px;border:1px solid #c3c9d2;border-radius:8px;font-size:15px;background:#fff}
+.row{display:flex;gap:12px}.row>*{flex:1}.hint{font-size:12px;color:#5c6573;margin-top:8px;line-height:1.5}
+.box{background:#fff6ea;border:1px solid #f0c890;border-radius:9px;padding:12px 14px;margin-top:14px}.box label{margin:0;display:flex;gap:10px;align-items:center}
+.param{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;padding:18px 0;border-bottom:1px solid #e3e7ec}.param:last-of-type{border:0}
+.param b{display:block;margin-bottom:4px}.pin{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end;max-width:240px}.pin input{width:100px}
+.pin .std{font-size:12px;color:#5c6573;width:100%;text-align:right}@media(max-width:520px){.param{grid-template-columns:1fr}.pin{justify-content:flex-start;max-width:none}.pin .std{text-align:left}}
+.center{max-width:420px;margin:60px auto}.center .t{text-align:center;margin-bottom:14px}.center .t b{font-size:22px;display:block}.center .t span{font-size:13px;color:#5c6573}
+.msg{margin-top:12px;font-size:14px}.bar{height:8px;background:#e3e7ec;border-radius:4px;overflow:hidden;margin-top:10px}.bar div{height:100%;background:#1f5fa8;width:0}
+.foot{font-size:12px;color:#5c6573}svg text{font-size:11px;fill:#5c6573}.leg{display:flex;gap:16px;font-size:13px;color:#4a5361;flex-wrap:wrap}
+.leg i{display:inline-block;width:20px;height:3px;vertical-align:middle;margin-right:6px}table.cal{width:100%;border-collapse:collapse}table.cal td,table.cal th{padding:6px 8px 6px 0;text-align:left;font-size:13px}
+.hide{display:none!important}
+#demo{background:#ffe9c7;color:#1d2430;border-bottom:2px solid #d96b00;padding:9px 16px;font-size:13px;display:flex;gap:10px 20px;align-items:center;justify-content:center;flex-wrap:wrap;line-height:1.4}#demo .dc{display:flex;gap:8px;align-items:center;flex-wrap:wrap}#demo label{margin:0}dialog{border:0;border-radius:12px;padding:22px 24px;max-width:440px;width:calc(100% - 32px);box-shadow:0 10px 40px rgba(0,0,0,.3);color:#1d2430}dialog::backdrop{background:rgba(20,26,36,.5)}dialog p{margin:0 0 18px;white-space:pre-line;line-height:1.5}.db{display:flex;justify-content:flex-end;gap:10px}#demo select,#demo button{width:auto;padding:6px 10px;font-size:13px;border:1px solid #b98a4a;border-radius:7px;background:#fff;color:#1d2430;cursor:pointer}
+</style><script>
+(function () {
+  const mem = { tok: "demo", key: "demo" };
+  Object.defineProperty(window, "sessionStorage", { value: {
+    getItem: k => (k in mem ? mem[k] : null), setItem: (k, v) => { mem[k] = String(v); }, clear: () => { for (const k in mem) delete mem[k]; } } });
+
+  const TRIG = -7.5, DF_MIN = 4.7, RAMP = 3;
+  const DEF = { en: 0, thr: 1, smp: 5 };
+  const S = { speed: 60, now: Date.now() - 26 * 3600e3, min: 0, up: 0, ice: 60, df: null, low: 0, en: 1, thr: 1, smp: 5, byp: 0, emu: 0,
+    real: -4, node: -4, max: -4, mode: "E", enter: false, leave: false, ramp: false, buf: [], hr: [], hn: [], ev: [], total: 18,
+    lastS: 0, timerEnd: null, mdf: null, mdfLast: null, force: false };
+  const C = { mode: 0, ssid: "Heimnetz", wpSet: true, txp: 0, name: "ARXD Außengerät", mqHost: "192.168.178.10", mqPort: 1883, mqUser: "", mpSet: false,
+    mqPrefix: "arxd/demo", mqInt: 5, mqCmd: false, rpd: 33,
+    ch: [{ n: "Außenluft", r25: 20, b: 3950 }, { n: "Verdampfer", r25: 20, b: 3950 }, { n: "Heißgas (Druckrohr)", r25: 20, b: 3950 }] };
+  const M = { show: 0, calOk: 0, rate: 0.5, drop: 8, floorC: -15, timeout: 25, outMax: 3, heatEvapK: 2, heatHotK: 15 };
+  const r1 = v => Math.round(v * 10) / 10, bufMin = () => Math.round(256 * S.smp / 60);
+  const tOut = () => -1.6 + 0.8 * Math.sin(S.min / 160);
+  const tHot = () => S.df ? 22 : 38.4 - 16 * Math.exp(-S.ice / 4) + 1.5 * Math.sin(S.min / 31);
+
+  function evap() {
+    if (S.df) return S.df.from + (14 - S.df.from) * Math.pow(Math.min(1, S.df.t / 4.2), 1.3);
+    let v = -4.2 + 1.1 * Math.sin(S.min / 23) + 0.4 * Math.sin(S.min / 5.3);
+    v -= 5 * Math.pow(S.ice / 180, 3);
+    const p = S.ice % 47;
+    if (p > 40) v -= 3.2 + (p - 40) * 0.2;
+    return v + 18 * Math.exp(-S.ice / 1.5);
+  }
+  function endMdf(res) {
+    const m = S.mdf; if (!m) return;
+    S.mdfLast = { res, at: S.now, durS: Math.round(m.t * 60), tSeesReact: r1(S.node), tSeesEnd: r1(S.node), tEvapMin: r1(m.min), tOut: r1(tOut()) };
+    S.mdf = null; if (res !== "R") S.leave = true;
+  }
+  function endTimer(kind, expired) { S[kind] = 0; S.timerEnd = { kind, expired, at: S.now }; }
+  function startDf() { endMdf("R"); S.df = { t: 0, from: S.real, at: S.now, cyc: Math.round(S.ice) }; S.low = 0; }
+
+  function step(d) {
+    const m0 = Math.floor(S.min);
+    S.min += d; S.now += d * 60e3; S.up += d * 60;
+    if (S.df) {
+      S.df.t += d;
+      if (S.df.t >= DF_MIN) { S.lastS = Math.round(S.df.t * 60); S.ev.unshift({ e: Math.round(S.df.at / 1000), d: S.lastS, c: S.df.cyc }); S.total++; S.df = null; S.ice = 0; }
+    } else S.ice += d;
+    for (const k of ["byp", "emu"]) if (S[k]) { S[k] -= d; if (S[k] <= 0) endTimer(k, true); }
+    S.real = evap();
+    if (Math.floor(S.min) !== m0) { S.buf.push(S.real); if (S.buf.length > 43) S.buf.shift(); }
+    S.max = Math.max(S.real, ...S.buf.slice(-bufMin()));
+    const want = S.emu > 0 || (S.en && !S.byp);
+    S.ramp = false;
+    if (S.mdf && !S.df) {
+      const m = S.mdf; m.t += d; m.min = Math.min(m.min, S.real); S.mode = "E";
+      S.node = Math.max(m.floor, S.node - M.rate * d); m.phase = S.node <= m.floor ? 2 : 1;
+      if (m.t >= M.timeout) endMdf("T");
+    } else if (S.df || (want && S.max >= S.thr) || (!want && S.mode === "B")) { S.mode = "B"; S.node = S.real; S.leave = false; S.enter = true; }
+    else if (want) {
+      if (S.leave) { S.leave = false; S.enter = true; }
+      S.mode = "E"; const up = S.node + RAMP * d;
+      if (S.enter && up < S.max) { S.node = up; S.ramp = true; } else { S.node = S.max; S.enter = false; }
+    } else {
+      const diff = S.real - S.node, mv = RAMP * d;
+      if (Math.abs(diff) <= mv) { S.mode = "B"; S.node = S.real; S.leave = false; } else { S.node += Math.sign(diff) * mv; S.ramp = true; }
+    }
+    if (!S.df) { S.low = S.node < TRIG ? S.low + d : 0; if (S.low >= 2 && S.ice > 20) startDf(); }
+    if (Math.floor(S.min) !== m0) { S.hr.push(r1(S.real)); S.hn.push(r1(S.node)); if (S.hr.length > 360) { S.hr.shift(); S.hn.shift(); } }
+  }
+  for (let i = 0; i < 26 * 60 * 2; i++) step(0.5);
+  let tLast = Date.now();
+  function advance() { const n = Date.now(); let left = Math.min((n - tLast) / 1000, 30) * S.speed / 60; tLast = n; while (left > 0) { const d = Math.min(0.25, left); step(d); left -= d; } }
+  setInterval(advance, 250);
+
+  const ago = t => Math.max(0, Math.round((S.now - t) / 1000)), cnt = t => Math.round(1023 * 33 / (33 + 20 * Math.exp(3950 * (1 / (t + 273.15) - 1 / 298.15))));
+  const sinceMin = () => S.ev.length ? Math.round(S.df ? 0 : S.ice) : 65535;
+  function status() {
+    const lim = S.now / 1000 - 86400, sta = C.mode === 0;
+    return {
+      mini: { conn: true, ver: "0.1.7", t: Math.round(S.up), mode: S.mode, flags: (S.en ? 0 : 4) | (S.byp ? 32 : 0) | (S.df ? 64 : 0) | (S.ramp ? 128 : 0),
+        real: cnt(S.real), node: cnt(S.node), s2: cnt(tOut()), s6: cnt(tHot()), target: cnt(S.node), dac: cnt(S.node) * 4, max: cnt(S.max), thr: cnt(S.thr),
+        byp: Math.ceil(S.byp), emu: Math.ceil(S.emu), hasEmu: true, ramp: S.ramp, hasMdf: true, mdf: S.mdf ? S.mdf.phase : 0, mdfS: S.mdf ? Math.round(S.mdf.t * 60) : 0,
+        timerEnd: S.timerEnd && { kind: S.timerEnd.kind, expired: S.timerEnd.expired, ts: Math.round(S.timerEnd.at / 1000), agoS: ago(S.timerEnd.at) },
+        mdfLast: S.mdfLast && Object.assign({ ts: Math.round(S.mdfLast.at / 1000), agoS: ago(S.mdfLast.at) }, S.mdfLast),
+        tOut: r1(tOut()), tEvap: r1(S.real), tSees: r1(S.node), tHot: r1(tHot()), tMax: r1(S.max), tThr: S.thr,
+        df: { total: S.total, h24: S.ev.filter(e => e.e > lim).length, lastS: S.lastS, sinceMin: sinceMin(), active: !!S.df } },
+      cfg: { en: S.en, thr: cnt(S.thr), smp: S.smp, bufMin: bufMin(), tThr: S.thr }, names: C.ch.map(c => c.n), ev: S.ev.slice(0, 10), erc: [0, 0, 0], ercTotal: [0, 0, 0],
+      net: { mode: C.mode, sta, ssid: C.ssid, rssi: sta ? -61 - Math.round(2 * Math.sin(S.min / 7)) : null, staG: true, ip: "192.168.178.57", ap: !sta, apG: true, apSsid: "ARXD-DEMO",
+        apIp: "192.168.4.1", apClients: 1, mqtt: !C.mqHost ? "nicht eingerichtet" : !sta ? "aus" : C.mqCmd ? "verbunden · Befehle erlaubt" : "verbunden · nur lesen" },
+      addon: { fw: "0.1.9", name: C.name, up: S.up, time: Math.round(S.now / 1000), tsrc: "Demo", fault: false, heap: 180000,
+        pw: { reason: "eingeschaltet", code: 1, boots: 0, brown: 0, now: { up: S.up, n: 1, sumMs: 16, maxMs: 16, agoMs: 1 }, last: null } },
+      isp: { busy: false }
+    };
+  }
+  const de = v => r1(v).toFixed(1) + " °C", floorC = () => Math.max(S.real - M.drop, M.floorC);
+  function mdf() {
+    const hard = !!M.calOk, o = tOut(), h = tHot();
+    return { cfg: Object.assign({}, M), plan: { floorC: r1(floorC()), stepS: r1(5.6 / M.rate) }, checks: [
+      { id: "show", text: "In den Einstellungen freigeschaltet", ok: !!M.show, hard: true, val: "" },
+      { id: "mini", text: "Mini verbunden, Firmware ab 0.1.6", ok: true, hard: true, val: "0.1.7" },
+      { id: "idle", text: "Keine manuelle Abtauung läuft", ok: !S.mdf, hard: true, val: "" },
+      { id: "fault", text: "Kein Fehler gemeldet", ok: true, hard: true, val: "" },
+      { id: "df", text: "Letzte Abtauung mindestens 20 min her", ok: !S.df && sinceMin() >= 20, hard: true, val: S.df ? "läuft" : sinceMin() + " min" },
+      { id: "cold", text: "Tauscher kälter als die Schwelle", ok: S.real < S.thr, hard: true, val: de(S.real) },
+      { id: "out", text: "Außen höchstens " + M.outMax.toFixed(1) + " °C", ok: o <= M.outMax, hard, val: de(o) },
+      { id: "heat", text: "Heizbetrieb (Tauscher kälter als außen, Heißgas warm)", ok: o - S.real >= M.heatEvapK && h - o >= M.heatHotK, hard, val: "Tauscher " + de(S.real) + ", Heißgas " + de(h) }] };
+  }
+  const NO = { status: 403, body: { err: "In der Demo nicht möglich." } };
+  const lim = (v, a, b, old) => { v = parseFloat(v); return v >= a && v <= b ? v : old; };
+  function post(p, q) {
+    const g = k => q.get(k);
+    if (p === "/api/mini") {
+      const op = g("op"), v = +g("v");
+      if (op === "save") {
+        const en = +g("en") ? 1 : 0; S.thr = r1(lim(g("tthr"), -10, 5.5, S.thr)); S.smp = lim(g("smp"), 1, 10, S.smp);
+        if (en !== S.en) { if (S.byp) endTimer("byp", false); if (S.emu) endTimer("emu", false); S.en = en; }
+      } else if (op === "def") { Object.assign(S, DEF, { byp: 0, emu: 0 }); }
+      else if (op === "byp" || op === "emu") { if (v > 0) { if (S.mdf) return { body: { ok: false, reply: "Abtauung läuft" } }; S[op] = v; S.timerEnd = null; } else if (S[op]) endTimer(op, false); }
+      else if (op === "clr") { S.buf = [S.real]; S.enter = true; }
+      step(0.001); return { body: { ok: true, reply: "OK" } };
+    }
+    if (p === "/api/mdf") {
+      if (g("op") === "cfg") {
+        M.show = +g("show"); M.calOk = +g("calOk"); M.rate = lim(g("rate"), 0.1, 2, M.rate); M.drop = lim(g("drop"), 2, 15, M.drop); M.floorC = lim(g("floorC"), -25, -5, M.floorC);
+        M.timeout = lim(g("timeout"), 5, 40, M.timeout); M.outMax = lim(g("outMax"), -10, 10, M.outMax); M.heatEvapK = lim(g("heatEvapK"), 0, 10, M.heatEvapK); M.heatHotK = lim(g("heatHotK"), 0, 40, M.heatHotK);
+      } else if (g("op") === "start") {
+        if (mdf().checks.some(c => !c.ok && (c.hard || !+g("force")))) return { status: 409, body: { err: "Bedingungen nicht erfüllt." } };
+        S.mdf = { t: 0, phase: 1, floor: floorC(), min: S.real }; S.mdfLast = null;
+      } else endMdf("A");
+      return { body: {} };
+    }
+    if (p === "/api/config") {
+      const old = [C.mode, C.ssid, C.txp].join();
+      C.mode = +g("mode"); C.ssid = g("ssid"); C.txp = +g("txp"); C.name = g("name"); C.mqHost = g("mqHost"); C.mqPort = +g("mqPort"); C.mqUser = g("mqUser"); C.mqPrefix = g("mqPrefix");
+      C.mqInt = +g("mqInt"); C.mqCmd = g("mqCmd") === "1"; C.rpd = lim(g("rpd"), 1, 500, C.rpd);
+      C.ch.forEach((c, i) => { c.n = g("n" + i); c.r25 = lim(g("r" + i), 0.1, 1000, c.r25); c.b = lim(g("b" + i), 1000, 10000, c.b); });
+      if (q.has("wp")) C.wpSet = true; if (q.has("wpClear")) C.wpSet = false; if (q.has("mp")) C.mpSet = true; if (q.has("mpClear")) C.mpSet = false;
+      return { body: { wifi: old !== [C.mode, C.ssid, C.txp].join() } };
+    }
+    if (p === "/api/login") return { body: { tok: "demo" } };
+    if (p === "/api/logout") return { body: {} };
+    return NO;
+  }
+  const get = {
+    "/api/info": () => ({ name: C.name, fw: "0.1.9", pwSet: true, setup: false, setupLeft: 0, master: true }), "/api/status": status, "/api/config": () => C, "/api/mdf": mdf,
+    "/api/hist": () => ({ step: 60, real: S.hr, node: S.hn }), "/api/nonce": () => ({ n: "00", salt: "00", locked: 0 }),
+    "/api/up/mini/state": () => ({ state: "idle", p: 0, step: "", result: "", canRestore: false })
+  };
+  window.fetch = async (url, init) => {
+    advance();
+    const p = String(url).split("?")[0], isPost = init && init.method === "POST";
+    const r = isPost ? (init.body instanceof FormData ? NO : post(p, new URLSearchParams(init.body || ""))) : get[p] ? { body: get[p]() } : { status: 404, body: {} };
+    const st = r.status || 200, txt = JSON.stringify(r.body);
+    return { ok: st < 400, status: st, json: async () => JSON.parse(txt) };
+  };
+  function box(text, ask) {
+    return new Promise(res => {
+      const d = document.createElement("dialog"), p = document.createElement("p"), b = document.createElement("div");
+      p.textContent = text; b.className = "db"; const end = v => { if (d.open) d.close(); d.remove(); res(v); };
+      const btn = (t, v, c) => { const x = document.createElement("button"); x.textContent = t; x.className = c; x.onclick = () => end(v); b.append(x); };
+      if (ask) btn("Abbrechen", false, "b"); btn("OK", true, "b p");
+      d.append(p, b); d.oncancel = d.onclose = () => end(!ask); document.body.append(d); d.showModal();
+    });
+  }
+  window.DEMO = { now: () => S.now, S, step, startDf, ask: t => box(t, true), say: t => box(t, false) };
+  document.addEventListener("DOMContentLoaded", () => {
+    const b = document.createElement("div"); b.id = "demo";
+    b.innerHTML = '<div><b>DEMO</b> Simulierte Daten, kein Gerät verbunden. Vereinfachtes Verhalten, keine Messwerte. Eingaben bleiben im Browser.</div>' +
+      '<div class="dc"><label for="dspd">Zeitraffer</label><select id="dspd"><option value="1">Echtzeit</option><option value="60" selected>1 s = 1 min</option><option value="300">1 s = 5 min</option></select>' +
+      '<button id="ddf">Abtauung auslösen</button><button id="dre">Neu starten</button></div>';
+    document.body.prepend(b);
+    document.getElementById("dspd").onchange = e => { advance(); S.speed = +e.target.value; };
+    document.getElementById("ddf").onclick = () => { if (!S.df) { startDf(); S.low = 0; } };
+    document.getElementById("dre").onclick = () => location.reload();
+    const h = document.createElement("p"); h.className = "hint"; h.textContent = "Demo: Es geht jedes beliebige Passwort."; document.getElementById("lbtn").after(h);
+  });
+})();
+</script></head><body>
+<header id="hdr" class="hide"><div class="hw"><div class="brand"><b>ARXD Anti-defrost</b><span><span id="hname"></span> · WLAN-Addon</span></div>
+<nav><button data-v="status">Status</button><button data-v="regel">Regelung</button><button data-v="system">System</button><button id="logout">Abmelden</button></nav></div></header>
+<main>
+<section id="v-login" class="hide"><div class="center"><div class="t"><b>ARXD Anti-defrost</b><span class="nm"></span></div>
+<div class="card"><h2>Anmelden</h2><label>Passwort</label><input type="password" id="lpw" autocomplete="current-password">
+<button class="b p" style="width:100%;margin-top:16px" id="lbtn">Anmelden</button><div class="msg bad" id="lmsg"></div>
+<p style="text-align:center;margin:18px 0 0"><a class="lk" id="toMaster">Passwort vergessen?</a></p></div></div></section>
+<section id="v-master" class="hide"><div class="center"><div class="t"><b>ARXD Anti-defrost</b><span class="nm"></span></div>
+<div class="card"><h2>Passwort zurücksetzen</h2><p class="hint" style="font-size:14px">Mit dem Generalpasswort deiner Sammelbestellung wird das Passwort gelöscht. Danach legst du ein neues fest; das geht nur in den ersten 15 Minuten nach dem Einschalten der Anlage. Das Generalpasswort öffnet sonst nichts.</p>
+<label>Generalpasswort</label><input type="password" id="mpw"><button class="b p" style="width:100%;margin-top:16px" id="mbtn">Passwort zurücksetzen</button>
+<div class="msg" id="mmsg"></div><p style="text-align:center;margin:18px 0 0"><a class="lk" id="toLogin">Zurück zur Anmeldung</a></p>
+<p class="hint">Kein Generalpasswort? Werkseinstellung am Tisch per BOOT-Taster, siehe Anleitung.</p></div></div></section>
+<section id="v-setup" class="hide"><div class="center"><div class="t"><b>ARXD Anti-defrost</b><span class="nm"></span></div>
+<div class="card"><h2>Ersteinrichtung</h2><p class="hint" style="font-size:14px">Lege das Passwort für die Weboberfläche fest (mindestens 8 Zeichen). Noch <b id="sleft"></b> möglich, danach erst wieder nach dem nächsten Einschalten.</p>
+<label>Neues Passwort</label><input type="password" id="spw1" autocomplete="new-password"><label>Wiederholen</label><input type="password" id="spw2" autocomplete="new-password">
+<label>Betriebsart</label><select id="smode"><option value="0">Heim-WLAN (danach unter System einrichten)</option><option value="1">Nur Access Point (kein WLAN vorhanden)</option></select>
+<button class="b p" style="width:100%;margin-top:16px" id="sbtn">Passwort festlegen</button><div class="msg bad" id="smsg"></div></div></div></section>
+<section id="v-closed" class="hide"><div class="center"><div class="t"><b>ARXD Anti-defrost</b><span class="nm"></span></div>
+<div class="card"><h2>Einrichtung gesperrt</h2><p>Es ist noch kein Passwort festgelegt. Die Einrichtung ist nur in den ersten 15 Minuten nach dem Einschalten möglich.</p><p>Anlage kurz aus- und wieder einschalten, dann diese Seite neu laden.</p><p class="hint">Die Mini regelt unabhängig davon weiter.</p></div></div></section>
+
+<section id="v-status" class="hide">
+<div class="card hero"><div class="txt"><div class="kick"><span class="dot" id="sdot"></span>BETRIEBSZUSTAND</div><h1 id="stitle">–</h1><p id="stext"></p><p id="snote" class="hint hide" style="margin-top:10px"></p></div>
+<div class="btns"><button class="b hide" id="tBtn"></button><button class="b p" data-go="regel">Regelung einstellen</button></div></div>
+<div class="grid4"><div class="card tile"><div class="l" id="n0">Außenluft</div><div class="v" id="t0">–</div><div class="s">S90 Pin 1-2 · vermutet</div></div>
+<div class="card tile"><div class="l"><span id="n1">Verdampfer</span> (echt)</div><div class="v" id="t1">–</div><div class="s">Außen-Wärmetauscher · S90 Pin 3-4</div></div>
+<div class="card tile"><div class="l">Ausgabe an Daikin</div><div class="v" id="t2">–</div><div class="s" id="t2s">Verdampfer</div></div>
+<div class="card tile"><div class="l" id="n2">Heißgas (Druckrohr)</div><div class="v" id="t3">–</div><div class="s">S90 Pin 5-6 · vermutet</div></div></div>
+<div class="card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px"><h2>Verlauf der letzten 6 Stunden</h2>
+<div class="leg"><span><i style="background:#8b95a5"></i>echter Verdampfer</span><span><i style="background:#1f5fa8"></i>Ausgabe an Daikin</span><span><i style="background:#d96b00"></i>Schwelle</span></div></div>
+<svg id="chart" viewBox="0 0 980 260" style="width:100%;height:auto"></svg></div>
+<div class="grid2"><div class="card"><h2>Regelung</h2><table class="kv" id="kvReg"></table></div><div class="card"><h2>Abtauungen</h2><table class="kv" id="kvDf"></table><div class="hint" id="dfList"></div></div></div>
+<div class="card" style="margin-top:18px"><h2>Verbindung</h2><table class="kv" id="kvNet"></table></div>
+<p class="foot">Die Seite aktualisiert sich jede Sekunde. Nach 5 Minuten ohne Bedienung ist eine neue Anmeldung nötig.</p></section>
+
+<section id="v-regel" class="hide"><h1>Regelung</h1><p style="margin:0 0 18px;color:#2c3440;max-width:680px">Diese Werte werden in der Mini gespeichert und gelten auch ohne WLAN. Die Grenzen sind fest in der Mini hinterlegt und lassen sich hier nicht überschreiten.</p>
+<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap"><div><h2 style="margin:0 0 6px">Automatik</h2><span class="hint">Aus = die Daikin sieht den echten Fühler (dauerhaft, bis wieder eingeschaltet). Der Wechsel läuft ohne Sprung.</span></div>
+<label style="display:flex;gap:10px;align-items:center;margin:0"><input type="checkbox" id="ren" style="width:22px;height:22px"> Automatik an</label></div>
+<div class="card"><h2>Parameter</h2>
+<div class="param"><div><b>Schwelle</b><span class="hint">Emuliert wird nur, solange das Puffer-Maximum darunter liegt. Erlaubt −10 °C bis ca. +5 °C.</span></div><div class="pin"><input type="number" id="rthr" step="0.5"><span>°C</span><span class="std">Standard: 1,0 °C</span></div></div>
+<div class="param"><div><b>Pufferzeit</b><span class="hint">So lange wird der wärmste Wert gehalten. 4 bis 43 min, in Schritten von ca. 4 min. Höchstens 43 min, damit echte Vereisung rechtzeitig abgetaut wird.</span></div><div class="pin"><input type="number" id="rbuf" min="4" max="43" step="1"><span>min</span><span class="std" id="vbuf">Standard: 21 min</span></div></div>
+<div style="display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:10px"><button class="b" id="rdef">Mini auf Standardwerte</button><button class="b p" id="rsave">Speichern</button></div><div class="msg" id="rmsg"></div></div>
+<div class="card"><h2 id="th">Auf Zeit</h2><p class="hint" style="margin:0 0 12px" id="thint"></p>
+<div id="tidle" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><input type="number" id="tdur" min="1" max="1440" step="1" value="120" style="width:100px"><span>Minuten</span><span class="hint" id="tdurh">(1 bis 1440 min = 24 h)</span><button class="b p" id="tgo">Starten</button></div>
+<div id="trun" class="hide" style="display:flex;gap:16px;flex-wrap:wrap;align-items:center"><div><div class="v" id="trem" style="margin:0"></div><div class="hint" id="tend"></div></div><button class="b" id="tstop">Beenden</button></div>
+<div class="msg" id="tmsg"></div></div>
+<div class="card hide" id="mcard" style="border:2px solid #d96b00"><h2>Alpha: manuelle Abtauung</h2>
+<p class="hint" style="margin:-6px 0 12px"><b class="warn">Auf eigene Gefahr.</b> Der Wert, den die Daikin sieht, wird langsam abgesenkt, bis sie selbst abtaut. Sobald der echte Tauscher wärmer wird, sieht die Daikin sofort den echten Fühler und beendet die Abtauung selbst. Reagiert sie nicht, geht es nach dem Timeout ohne Sprung zurück. Die Werte sind unerprobte Startwerte. Den Ablauf steuert die Mini, auch wenn das Addon ausfällt.</p>
+<div id="midle"><table class="kv" id="mchk"></table><p class="hint" id="mplan"></p><button class="b p" id="mgo">Abtauung anstoßen</button></div>
+<div id="mrun" class="hide" style="display:flex;gap:16px;flex-wrap:wrap;align-items:center"><div><div class="v" id="mph" style="margin:0"></div><div class="hint" id="mst"></div></div><button class="b d" id="mstop">Abbrechen</button></div>
+<div class="msg" id="mdmsg"></div></div>
+<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap"><div><h2 style="margin:0 0 6px">Puffer leeren</h2><span class="hint">Füllt den Puffer neu mit dem aktuellen Fühlerwert, z. B. nach einem Test.</span></div><button class="b" id="rclr">Puffer leeren</button></div></section>
+
+<section id="v-system" class="hide"><h1>System</h1>
+<div class="grid2"><div class="card"><h2>WLAN</h2><label>Betriebsart</label><select id="cmode"><option value="0">Heim-WLAN</option><option value="1">Nur Access Point (dauerhaft)</option></select>
+<label>Netzwerk (SSID)</label><input type="text" id="cssid" maxlength="32"><label>Passwort</label><input type="password" id="cwp" placeholder="unverändert" autocomplete="new-password" maxlength="64"><label class="hide" id="cwpcl"><input type="checkbox" id="cwpc"> gespeichertes Passwort löschen (offenes WLAN)</label>
+<label>Sendeleistung</label><select id="ctxp"><option value="0">niedrig (8,5 dBm, empfohlen)</option><option value="1">mittel (11 dBm)</option><option value="2">hoch (15 dBm)</option></select><select id="ctxa" class="hide" disabled style="opacity:.6"><option>niedrig (8,5 dBm, fest im Access Point)</option></select>
+<label>Gerätename</label><input type="text" id="cname" maxlength="32"><p class="hint">Gilt im Heim-WLAN. „Mittel“ oder „hoch“ nur, wenn die Verbindung mit „niedrig“ abreißt. Der Access Point sendet immer mit niedriger Leistung, weil er mehr Strom braucht. Die Strombegrenzung liegt bei etwa 120–160 mA.</p></div>
+<div class="card"><h2>MQTT</h2><div class="row"><div style="flex:3"><label>Broker</label><input type="text" id="cmh" maxlength="64"></div><div><label>Port</label><input type="number" id="cmport"></div></div>
+<div class="row"><div><label>Benutzer</label><input type="text" id="cmu" maxlength="32"></div><div><label>Passwort</label><input type="password" id="cmp" placeholder="unverändert" autocomplete="new-password" maxlength="64"><label class="hide" id="cmpcl"><input type="checkbox" id="cmpc"> gespeichertes Passwort löschen</label></div></div>
+<div class="row"><div style="flex:2"><label>Topic-Präfix</label><input type="text" id="cmpre" maxlength="48"></div><div><label>Intervall</label><select id="cmint"><option>5</option><option>10</option><option>30</option><option>60</option></select></div></div>
+<div class="box"><label><input type="checkbox" id="cmcmd" style="width:18px;height:18px"> Befehle über MQTT erlauben</label><div class="hint">Standard: aus (nur lesen). Wenn an, kann jeder mit Zugang zum Broker die Regelung verstellen.</div></div></div></div>
+<div class="card" style="margin-top:18px"><h2>Fühler und Kalibrierung</h2><p class="hint" style="font-size:13px;margin-top:-6px">Vorbelegt nach Daikin-Handbuch (Außenluft, Wärmetauscher, Druckrohr), Zuordnung von Pin 1-2 und 5-6 vermutet. Namen und Kennwerte dienen nur der Anzeige in °C, die Regelung arbeitet unabhängig davon.</p>
+<table class="cal"><tr><th>Kanal</th><th>Name</th><th>R25 (kΩ)</th><th>B-Wert</th></tr>
+<tr><td>S90 Pin 1-2</td><td><input type="text" id="cn0" maxlength="24"></td><td><input type="number" step="0.1" id="cr0"></td><td><input type="number" id="cb0"></td></tr>
+<tr><td>S90 Pin 3-4</td><td><input type="text" id="cn1" maxlength="24"></td><td><input type="number" step="0.1" id="cr1"></td><td><input type="number" id="cb1"></td></tr>
+<tr><td>S90 Pin 5-6</td><td><input type="text" id="cn2" maxlength="24"></td><td><input type="number" step="0.1" id="cr2"></td><td><input type="number" id="cb2"></td></tr></table>
+<div style="display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap"><b style="font-size:14px">Widerstand der Daikin-Platine gegen GND</b><input type="number" step="0.1" id="crpd" style="width:110px"> kΩ</div><p class="hint">Annahme 33 kΩ, bei der Inbetriebnahme messen.</p></div>
+<div style="display:flex;justify-content:flex-end;margin-bottom:18px"><button class="b p" id="csave">Speichern und neu verbinden</button></div><div class="msg" id="cmsg"></div>
+<div class="card" style="border:2px solid #d96b00"><h2>Alpha: manuelle Abtauung</h2>
+<div class="box"><label><input type="checkbox" id="mshow" style="width:18px;height:18px"> Manuelle Abtauung anzeigen und erlauben (auf eigene Gefahr)</label><div class="hint">Standard: aus. Erscheint dann auf der Seite Regelung. Per MQTT (cmd/mdf) nur zusätzlich mit „Befehle über MQTT erlauben“.</div></div>
+<div class="box"><label><input type="checkbox" id="mcal" style="width:18px;height:18px"> Fühlerbelegung bestätigt</label><div class="hint">Erst anhaken, wenn geprüft ist, dass Pin 1-2 die Außenluft und Pin 5-6 das Heißgas misst und beide stimmen. Dann sind Außentemperatur und Heizbetrieb Pflicht, sonst nur Warnungen, die man übergehen kann.</div></div>
+<div class="row"><div><label>Absenkrate (K/min)</label><input type="number" id="mrate" min="0.1" max="2" step="0.1"></div><div><label>Untergrenze: echter Wert minus (K)</label><input type="number" id="mdrop" min="2" max="15" step="0.5"></div><div><label>… aber nicht unter (°C)</label><input type="number" id="mfloor" min="-25" max="-5" step="1"></div><div><label>Timeout (min)</label><input type="number" id="mto" min="5" max="40" step="1"></div></div>
+<div class="row"><div><label>Außen höchstens (°C)</label><input type="number" id="mout" min="-10" max="10" step="0.5"></div><div><label>Heizbetrieb: Tauscher kälter als außen um (K)</label><input type="number" id="mhe" min="0" max="10" step="0.5"></div><div><label>Heizbetrieb: Heißgas wärmer als außen um (K)</label><input type="number" id="mhh" min="0" max="40" step="1"></div></div>
+<p class="hint">Startwerte aus dem Forum (MitsuRunner): 0,5 K/min, minus 8 K, nicht unter −15 °C, 25 min, außen höchstens 3 °C. Die Mini begrenzt Rate, Untergrenze und Timeout zusätzlich fest. Vor dem Start muss die letzte Abtauung mindestens 20 min her sein.</p>
+<div style="display:flex;justify-content:flex-end"><button class="b p" id="msave">Speichern</button></div><div class="msg" id="msmsg"></div></div>
+<div class="grid2"><div class="card"><h2>Firmware-Updates</h2>
+<b>WLAN-Addon · installiert <span id="fwA"></span></b><label>Datei (.bin)</label><input type="file" id="upA" accept=".bin"><div style="margin-top:10px"><button class="b" id="upAbtn">Prüfen</button> <button class="b p hide" id="upAgo">Aufspielen und neu starten</button></div><div class="msg" id="upAmsg"></div>
+<hr style="border:0;border-top:1px solid #e3e7ec;margin:18px 0"><b>Mini · installiert <span id="fwM"></span></b><label>Firmware-Datei der Mini</label><input type="file" id="upM">
+<div style="margin-top:10px"><button class="b" id="upMbtn">Prüfen</button> <button class="b p hide" id="upMgo">Update starten</button> <button class="b hide" id="upMrest">Vorige Firmware wiederherstellen</button></div>
+<div class="bar hide" id="upMbar"><div></div></div><div class="msg" id="upMmsg"></div><p class="hint">Während des Updates (ca. 40 s) sieht die Daikin den echten Fühler. Einstellungen werden vorher gesichert und danach zurückgeschrieben.</p></div>
+<div class="card"><h2>Zugang</h2><label>Neues Passwort für die Weboberfläche</label><input type="password" id="npw1" autocomplete="new-password"><label>Wiederholen</label><input type="password" id="npw2" autocomplete="new-password">
+<button class="b" style="margin-top:14px" id="npwbtn">Passwort ändern</button><div class="msg" id="npwmsg"></div>
+<hr style="border:0;border-top:1px solid #e3e7ec;margin:18px 0"><b>Werkseinstellung des Addons</b><p class="hint">Setzt WLAN, MQTT und Passwort zurück; danach Ersteinrichtung (nur in den ersten 15 min nach dem Einschalten). Die Mini und die Kalibrierung bleiben unverändert.</p>
+<label>Aktuelles Passwort zur Bestätigung</label><input type="password" id="fpw"><button class="b d" style="margin-top:12px" id="fbtn">Addon zurücksetzen</button><div class="msg" id="fmsg"></div></div></div>
+<div class="card" style="margin-top:18px"><h2>Meldungen der Mini</h2><table class="kv" id="kvErr"></table><p class="hint">Gezählt wird jedes neue Auftreten. „Seit Start“ = seit dem letzten Neustart der Mini, „gesamt“ = seit der Werkseinstellung des Addons.</p></div></section>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),Q=s=>document.querySelectorAll(s);
+const K=[0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+function sha(m){if(typeof m==="string")m=new TextEncoder().encode(m);const l=m.length,n=((l+9+63)>>6)<<6,b=new Uint8Array(n);b.set(m);b[l]=0x80;
+const bits=l*8;b[n-5]=Math.floor(bits/4294967296)&255;b[n-4]=(bits>>>24)&255;b[n-3]=(bits>>>16)&255;b[n-2]=(bits>>>8)&255;b[n-1]=bits&255;
+let h=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];const w=new Uint32Array(64),r=(x,k)=>(x>>>k)|(x<<(32-k));
+for(let i=0;i<n;i+=64){for(let t=0;t<16;t++)w[t]=(b[i+4*t]<<24|b[i+4*t+1]<<16|b[i+4*t+2]<<8|b[i+4*t+3])>>>0;
+for(let t=16;t<64;t++){const a=w[t-15],c=w[t-2];w[t]=(w[t-16]+(r(a,7)^r(a,18)^(a>>>3))+w[t-7]+(r(c,17)^r(c,19)^(c>>>10)))>>>0}
+let[A,B,C,D,E,F,G,H]=h;for(let t=0;t<64;t++){const t1=(H+(r(E,6)^r(E,11)^r(E,25))+((E&F)^(~E&G))+K[t]+w[t])>>>0,t2=((r(A,2)^r(A,13)^r(A,22))+((A&B)^(A&C)^(B&C)))>>>0;
+H=G;G=F;F=E;E=(D+t1)>>>0;D=C;C=B;B=A;A=(t1+t2)>>>0}h=[h[0]+A,h[1]+B,h[2]+C,h[3]+D,h[4]+E,h[5]+F,h[6]+G,h[7]+H].map(x=>x>>>0)}
+const o=new Uint8Array(32);h.forEach((x,i)=>{o[4*i]=x>>>24;o[4*i+1]=(x>>>16)&255;o[4*i+2]=(x>>>8)&255;o[4*i+3]=x&255});return o}
+const hex=a=>Array.from(a,x=>x.toString(16).padStart(2,"0")).join("");
+let tok=sessionStorage.getItem("tok")||"",skey=sessionStorage.getItem("key")||"",info={},cur="",cfgCache=null,stTimer=0,lastSt=null;
+function enc(data){const d=typeof data==="string"?new TextEncoder().encode(data):data,o=new Uint8Array(d.length),iv=hex(crypto.getRandomValues(new Uint8Array(16)));let ks;
+for(let i=0;i<d.length;i++){if(i%32===0)ks=sha(skey+":"+iv+":"+(i/32));o[i]=d[i]^ks[i%32]}return iv+hex(o)}
+async function api(path,params,opt){opt=opt||{};const init={headers:{"X-S":tok}};
+if(params){init.method="POST";init.headers["Content-Type"]="application/x-www-form-urlencoded";init.body=new URLSearchParams(params).toString()}
+const res=await fetch(path,init);let j={};try{j=await res.json()}catch(e){}
+if(res.status===401&&!opt.noLogout){expired();throw new Error("login")}if(!res.ok)throw new Error(j.err||("Fehler "+res.status));return j}
+function expired(){tok="";sessionStorage.clear();clearInterval(stTimer);show("login");$("lmsg").textContent="Sitzung abgelaufen, bitte neu anmelden."}
+async function challenge(secretHex){const n=await (await fetch("/api/nonce")).json();if(n.locked)throw new Error("Zu viele Fehlversuche, gesperrt für "+Math.ceil(n.locked/60)+" min");
+return {n:n.n,salt:n.salt,r:hex(sha(n.n+":"+(typeof secretHex==="function"?secretHex(n.salt):secretHex)))}}
+const pwHash=(salt,pw)=>hex(sha(salt+":"+pw));
+function show(v){Q("main>section").forEach(s=>s.classList.add("hide"));$("v-"+v).classList.remove("hide");cur=v;
+const inApp=["status","regel","system"].includes(v);$("hdr").classList.toggle("hide",!inApp);Q("nav button[data-v]").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+clearInterval(stTimer);if(v==="status"){poll();stTimer=setInterval(poll,1000);loadHist()}if(v==="regel"){api("/api/config").then(c=>{cfgCache=c}).catch(()=>{});poll().then(()=>{fillRegel();updTimer();updMdf()});stTimer=setInterval(()=>poll().then(()=>{updTimer();updMdf()}),5000)}if(v==="system")loadSystem()}
+Q("nav button[data-v],[data-go]").forEach(b=>b.onclick=()=>show(b.dataset.v||b.dataset.go));
+$("logout").onclick=async()=>{try{await api("/api/logout",{},{noLogout:1})}catch(e){}tok="";sessionStorage.clear();show("login")};
+$("toMaster").onclick=()=>show("master");$("toLogin").onclick=()=>show("login");
+const fmt=(v,d=1)=>v===null||v===undefined||isNaN(v)?"–":(v>0?"+":v<0?"−":"")+Math.abs(v).toFixed(d).replace(".",",");
+const fmtC=v=>fmt(v)+" °C";
+function dur(s){s=Math.floor(s);const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);return d?d+" T "+String(h).padStart(2,"0")+" h":h?h+" h "+String(m).padStart(2,"0")+" min":m+" min"}
+function kv(id,rows){$(id).innerHTML=rows.map(r=>"<tr><td>"+r[0]+"</td><td"+(r[2]?" class='"+r[2]+"'":"")+">"+r[1]+"</td></tr>").join("")}
+function flagsText(f){const t=[];if(f&1)t.push("Fühler unplausibel");if(f&2)t.push("Knoten folgt dem DAC nicht");if(f&4)t.push("Automatik aus");if(f&16)t.push("DAC antwortet nicht");if(f&32)t.push("Bypass auf Zeit");if(f&64)t.push("Abtauung läuft");if(f&128)t.push("Übergang läuft");return t}
+const tName={byp:"Bypass auf Zeit",emu:"Emulation auf Zeit"};
+function tState(m,c){const kind=m.byp?"byp":m.emu?"emu":null;return {kind,rem:m.byp||m.emu,next:(c?c.en:1)?"byp":"emu"}}
+const endAt=min=>new Date(DEMO.now()+min*60000).toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"});
+function tEndText(te){const when=te.ts?new Date(te.ts*1000).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})+" Uhr":"vor "+dur(te.agoS);
+return tName[te.kind]+(te.expired?" ist abgelaufen":" wurde beendet")+" ("+when+")."+(te.kind==="emu"?" Die Daikin sieht wieder den echten Fühler.":" Die Automatik regelt wieder.")}
+const tRecent=(te,t)=>te&&!t.kind&&te.agoS<86400;
+function updTimer(){const s=lastSt;if(!s||!s.mini)return;const m=s.mini,t=tState(m,s.cfg),k=t.kind||t.next;
+if(!t.kind&&(!m.conn||!s.cfg)){$("th").textContent="Auf Zeit";$("thint").textContent="Mini nicht verbunden. Je nach Automatik der Mini gibt es hier Bypass auf Zeit (Automatik an) oder Emulation auf Zeit (Automatik aus).";
+$("tidle").classList.remove("hide");$("trun").classList.add("hide");$("tgo").disabled=true;$("tmsg").textContent="";return}
+$("th").textContent=tName[k];
+$("thint").textContent=k==="byp"?"Die Daikin sieht für die gewählte Dauer den echten Fühler. Danach schaltet die Automatik von selbst wieder ein, auch nach Stromausfall. Beide Wechsel laufen ohne Sprung."
+:"Die Automatik läuft für die gewählte Dauer. Danach geht die Platine von selbst zurück in den Werkszustand (Bypass). Beide Wechsel laufen ohne Sprung. Nach einem Stromausfall bleibt sie im Bypass.";
+const noEmu=!t.kind&&k==="emu"&&!m.hasEmu;
+$("tidle").classList.toggle("hide",!!t.kind);$("trun").classList.toggle("hide",!t.kind);$("tgo").disabled=noEmu||!m.conn||!!m.mdf;
+if(t.kind){$("trem").textContent="noch "+dur(t.rem*60);$("tend").textContent="endet gegen "+endAt(t.rem)+" Uhr"}
+$("tmsg").textContent=noEmu?"Emulation auf Zeit braucht Mini-Firmware 0.1.5 oder neuer.":tRecent(m.timerEnd,t)?tEndText(m.timerEnd):""}
+async function tCmd(op,v){try{const r=await api("/api/mini",{op,v});if(!r.ok)DEMO.say("Die Mini hat abgelehnt ("+r.reply+").");await poll();updTimer()}catch(e){DEMO.say(e.message)}}
+function tStop(){const s=lastSt;if(!s||!s.mini)return;if(s.mini.mdf){mStop();return}const t=tState(s.mini,s.cfg);if(t.kind)tCmd(t.kind,0)}
+const mRes={R:"Die Daikin hat abgetaut",T:"Keine Reaktion der Daikin bis zum Timeout",A:"Abgebrochen",F:"Wegen eines Fehlers beendet"};
+function mText(r){const when=r.ts?new Date(r.ts*1000).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})+" Uhr":"vor "+dur(r.agoS);
+return "Manuelle Abtauung ("+when+"): "+(mRes[r.res]||r.res)+" nach "+dur(r.durS)+(r.res==="R"?". Die Daikin sah dabei "+fmtC(r.tSeesReact)+", der echte Tauscher hatte "+fmtC(r.tEvapMin)+", außen "+fmtC(r.tOut)+".":". Zuletzt sah die Daikin "+fmtC(r.tSeesEnd)+".")}
+const mRecent=m=>m.mdfLast&&!m.mdf&&m.mdfLast.agoS<86400;
+const mPhase=m=>m.mdf===1?"Absenken":"Halten an der Untergrenze";
+let mChk=null,mNote="",mNoteT=0;
+const mSay=t=>{mNote=t;mNoteT=Date.now()+15000;$("mdmsg").textContent=t};
+async function updMdf(){let d;try{d=await api("/api/mdf")}catch(e){return}mChk=d;$("mcard").classList.toggle("hide",!d.cfg.show);if(!d.cfg.show)return;
+const m=lastSt&&lastSt.mini;const run=m&&m.mdf;$("midle").classList.toggle("hide",!!run);$("mrun").classList.toggle("hide",!run);
+if(run){$("mph").textContent=mPhase(m);$("mst").textContent="Die Daikin sieht "+fmtC(m.tSees)+", echter Tauscher "+fmtC(m.tEvap)+", außen "+fmtC(m.tOut)+". Läuft seit "+dur(m.mdfS)+", Timeout nach "+d.cfg.timeout+" min."}
+kv("mchk",d.checks.filter(c=>c.id!=="idle").map(c=>[c.text,(c.val?c.val+" · ":"")+(c.ok?"erfüllt":c.hard?"nicht erfüllt":"nicht erfüllt (Warnung)"),c.ok?"ok":c.hard?"bad":"warn"]));
+$("mplan").textContent=d.plan?"Abgesenkt wird um "+String(d.cfg.rate).replace(".",",")+" K/min (1 Schritt alle "+String(d.plan.stepS).replace(".",",")+" s) bis höchstens "+fmtC(d.plan.floorC)+".":"";
+$("mgo").disabled=d.checks.some(c=>!c.ok&&c.hard);
+$("mdmsg").textContent=Date.now()<mNoteT?mNote:m&&mRecent(m)?mText(m.mdfLast):""}
+$("mgo").onclick=async()=>{if(!mChk)return;const warn=mChk.checks.filter(c=>!c.ok&&!c.hard).map(c=>"• "+c.text+" ("+c.val+")");
+let q="Manuelle Abtauung starten?\n\nALPHA – auf eigene Gefahr. Der Wert, den die Daikin sieht, wird abgesenkt, bis sie abtaut oder der Timeout erreicht ist.";
+if(warn.length)q+="\n\nNicht erfüllt (Fühlerbelegung unbestätigt):\n"+warn.join("\n")+"\n\nTrotzdem starten?";
+if(!await DEMO.ask(q))return;try{await api("/api/mdf",{op:"start",force:warn.length?1:0});mSay("Gestartet.")}catch(e){mSay(e.message)}await poll();updMdf()};
+async function mStop(){if(!await DEMO.ask("Manuelle Abtauung abbrechen? Der Wert geht ohne Sprung zurück."))return;try{await api("/api/mdf",{op:"stop"});mNoteT=0}catch(e){DEMO.say(e.message)}await poll();if(cur==="regel")updMdf()}
+$("mstop").onclick=mStop;
+async function poll(){let s;try{s=await api("/api/status")}catch(e){return}lastSt=s;if(cur!=="status")return s;const m=s.mini,c=s.cfg,buf=c?c.bufMin:21;
+$("n0").textContent=s.names[0];$("n1").textContent=s.names[1];$("n2").textContent=s.names[2];
+let title,text,col="#1f5fa8";
+if(s.isp.busy){title="Update der Mini läuft";text="Die Mini ist im Programmiermodus. Die Daikin sieht den echten Fühler.";col="#b05a00"}
+else if(!m.conn){title="Mini nicht verbunden";text="Seit mehr als 3 s keine Daten von der Mini. Sie regelt unabhängig vom Addon weiter. Kabel J8 prüfen.";col="#b3261e"}
+else if(m.mdf){title="Manuelle Abtauung (Alpha)";col="#d96b00";
+text=(m.mdf===1?"Der Wert, den die Daikin sieht, wird abgesenkt: ":"Untergrenze erreicht, der Wert wird gehalten: ")+fmtC(m.tSees)+" (echter Tauscher "+fmtC(m.tEvap)+"). Läuft seit "+dur(m.mdfS)+". Sobald der Tauscher wärmer wird, sieht die Daikin sofort den echten Fühler."}
+else if(m.mode==="E"&&m.ramp){const out=m.byp||(c&&!c.en&&!m.emu);title=out?"Übergang zum Bypass":"Übergang zur Emulation";
+text=out?"Der vorgespielte Wert ("+fmtC(m.tSees)+") wird in höchstens ca. 2 min an den echten Fühler ("+fmtC(m.tEvap)+") herangeführt. Danach sieht die Daikin den echten Fühler."
+:"Der vorgespielte Wert ("+fmtC(m.tSees)+") steigt in höchstens ca. 2 min vom echten Fühler auf das Puffer-Maximum ("+fmtC(m.tMax)+")."}
+else if(m.mode==="E"){title=m.emu?"Emulation auf Zeit":"Emulation aktiv";text=(m.emu?"Noch "+dur(m.emu*60)+", danach ohne Sprung zurück in den Werkszustand. ":"")+"Die Daikin sieht das Maximum der letzten "+buf+" Minuten ("+fmtC(m.tMax)+") statt der Schwankungen des echten Fühlers. Eine echte Vereisung wird spätestens nach "+buf+" Minuten durchgereicht."}
+else if(m.mode==="F"){title="Fehler – Bypass";text="Die Mini hat einen Fehler erkannt ("+(flagsText(m.flags).join(", ")||"Regelung")+") und schaltet für 60 s auf den echten Fühler, danach neuer Versuch.";col="#b3261e"}
+else{title="Bypass";text=m.byp?"Bypass auf Zeit, noch "+dur(m.byp*60)+". Die Daikin sieht den echten Fühler.":m.emu?"Emulation auf Zeit, noch "+dur(m.emu*60)+". Gerade sieht die Daikin den echten Fühler: Das Puffer-Maximum ("+fmtC(m.tMax)+") liegt über der Schwelle ("+fmtC(m.tThr)+").":(m.flags&4?"Automatik ist aus. Die Daikin sieht den echten Fühler.":"Die Daikin sieht den echten Fühler. Das Puffer-Maximum ("+fmtC(m.tMax)+") liegt über der Schwelle ("+fmtC(m.tThr)+").");col="#5c6573"}
+$("stitle").textContent=title;$("stext").textContent=text;$("sdot").style.background=col;
+const tt=tState(m,c);$("tBtn").classList.toggle("hide",!tt.kind&&!m.mdf);if(m.mdf)$("tBtn").textContent="Manuelle Abtauung abbrechen";else if(tt.kind)$("tBtn").textContent=tName[tt.kind]+" beenden";
+const nm=mRecent(m)&&(!tRecent(m.timerEnd,tt)||m.mdfLast.agoS<m.timerEnd.agoS),nt=tRecent(m.timerEnd,tt);
+$("snote").classList.toggle("hide",!nm&&!nt);if(nm)$("snote").textContent=mText(m.mdfLast);else if(nt)$("snote").textContent=tEndText(m.timerEnd);
+$("t0").textContent=fmtC(m.tOut);$("t1").textContent=fmtC(m.tEvap);$("t2").textContent=fmtC(m.tSees);$("t3").textContent=fmtC(m.tHot);
+$("t2s").textContent=m.mode==="E"?s.names[1]+", Puffer-Maximum":s.names[1]+", echter Fühler";
+const fl=flagsText(m.flags&~4&~32&~64&~128);
+kv("kvReg",[["Automatik",c?(c.en?"an":"aus"):"–"],["Schwelle",c?fmtC(c.tThr):"–"],["Pufferzeit",c?c.bufMin+" min":"–"],["Auf Zeit",tt.kind?tName[tt.kind]+", noch "+dur(tt.rem*60):"nicht aktiv"],
+["Ausgang (DAC)",m.dac+" / 4095"],["Meldungen",fl.length?fl.join(", "):"keine",fl.length?"bad":"ok"]]);
+const df=m.df;kv("kvDf",[["Letzte 24 Stunden",df.h24<0?"Uhrzeit fehlt":df.h24],["Gesamt",df.total],["Letzte Abtauung",df.sinceMin===65535?"noch keine seit Start der Mini":dur(df.lastS)+" Dauer"],
+["Laufender Heizzyklus",df.sinceMin===65535?"–":dur(df.sinceMin*60)],["Gerade",df.active?"Abtauung läuft":"–",df.active?"warn":""]]);
+$("dfList").innerHTML=s.ev.length?"Letzte Abtauungen: "+s.ev.slice(0,5).map(e=>(e.e?new Date(e.e*1000).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}):"Zeit unbekannt")+" ("+dur(e.d)+(e.c!==65535?", Zyklus davor "+dur(e.c*60):"")+")").join(" · "):"";
+const n=s.net,a=s.addon;
+kv("kvNet",[["Mini",m.conn?"verbunden · Firmware "+(m.ver||"?"):"nicht verbunden",m.conn?"":"bad"],
+["WLAN",n.mode===1?"aus (nur Access Point)":(n.sta?n.ssid:(n.ssid?"nicht verbunden ("+n.ssid+")":"nicht eingerichtet")),n.mode===0&&!n.sta?"warn":""],
+["Signal (RSSI)",n.sta?n.rssi+" dBm · "+(n.rssi>=-60?"gut":n.rssi>=-70?"ausreichend":n.rssi>=-80?"schwach":"sehr schwach")+(n.staG?" · ohne 802.11b":""):"–",n.sta&&n.rssi<-75?"warn":""],["IP-Adresse",n.sta?n.ip:"–"],["Access Point",n.ap?n.apSsid+" · "+n.apIp+" · "+n.apClients+" Gerät(e)"+(n.apG?" · ohne 802.11b":""):"aus"],["MQTT",n.mqtt],
+["Addon","Firmware "+a.fw+(a.fault?" · Strombegrenzung hat ausgelöst":""),a.fault?"bad":""],["Laufzeit",dur(a.up)],...pwRows(a.pw),
+["Uhrzeit",a.time?new Date(a.time*1000).toLocaleString("de-DE")+" · "+a.tsrc:"unbekannt"]]);
+$("hname").textContent=a.name;return s}
+function pwRows(p){if(!p)return[];const lim=r=>r.n?r.n+"-mal, längste "+r.maxMs+" ms, zusammen "+(r.sumMs<10000?r.sumMs+" ms":Math.round(r.sumMs/1000)+" s"):"nie aktiv",bad=p.code===9||p.code>=4&&p.code<=7;
+const R=[["Letzter Neustart",p.reason+(p.brown?" · "+p.brown+(p.brown===1?" Spannungseinbruch":" Spannungseinbrüche")+" seit dem Einschalten":""),bad?"bad":p.brown?"warn":""],["Strombegrenzung",lim(p.now)]];
+if(p.last)R.push(["Lauf davor",(p.last.up<120?p.last.up+" s":dur(p.last.up))+" · Strombegrenzung "+lim(p.last)+(p.last.agoMs!==null?", zuletzt "+(p.last.agoMs<10000?p.last.agoMs+" ms":Math.round(p.last.agoMs/1000)+" s")+" vor dem Neustart":"")]);return R}
+$("tBtn").onclick=tStop;
+async function loadHist(){let h;try{h=await api("/api/hist")}catch(e){return}const W=980,H=260,L=46,R=10,T=10,B=30,svg=$("chart");
+const all=h.real.concat(h.node).filter(v=>v!==null),thr=lastSt&&lastSt.mini?lastSt.mini.tThr:null;if(thr!==null)all.push(thr);
+let lo=all.length?Math.floor(Math.min(...all)/4)*4:-8,hi=all.length?Math.ceil(Math.max(...all)/4)*4:4;if(hi-lo<8)hi=lo+8;
+const N=360,x=i=>L+(W-L-R)*(i+N-h.real.length)/(N-1),y=v=>T+(H-T-B)*(hi-v)/(hi-lo);let g="";
+for(let v=lo;v<=hi;v+=4)g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#e3e7ec"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${v>0?"+":v<0?"−":""}${Math.abs(v)} °C</text>`;
+[["−6 h",0],["−4 h",120],["−2 h",240],["jetzt",359]].forEach(([t,i])=>g+=`<text x="${L+(W-L-R)*i/(N-1)}" y="${H-8}" text-anchor="middle">${t}</text>`);
+if(thr!==null)g+=`<line x1="${L}" x2="${W-R}" y1="${y(thr)}" y2="${y(thr)}" stroke="#d96b00" stroke-dasharray="7 6" stroke-width="2"/>`;
+const pl=(a,col)=>{let p="",o="";a.forEach((v,i)=>{if(v===null){if(p)o+=`<polyline fill="none" stroke="${col}" stroke-width="2.5" points="${p}"/>`;p="";return}p+=x(i).toFixed(1)+","+y(v).toFixed(1)+" "});
+if(p)o+=`<polyline fill="none" stroke="${col}" stroke-width="2.5" points="${p}"/>`;return o};
+g+=pl(h.real,"#8b95a5")+pl(h.node,"#1f5fa8");if(!h.real.length)g+=`<text x="${W/2}" y="${H/2}" text-anchor="middle">Noch keine Daten (ein Punkt pro Minute)</text>`;svg.innerHTML=g;
+if(cur==="status")setTimeout(()=>{if(cur==="status")loadHist()},1000)}
+function c2c(tc,ch){const c=cfgCache.ch[ch],R=c.r25*1000*Math.exp(c.b*(1/(tc+273.15)-1/298.15)),rp=cfgCache.rpd*1000;return 1023*rp/(rp+R)}
+function cnt2c(n,ch){const c=cfgCache.ch[ch],rp=cfgCache.rpd*1000,R=rp*(1023/n-1);return 1/(1/298.15+Math.log(R/(c.r25*1000))/c.b)-273.15}
+async function fillRegel(){if(!cfgCache)try{cfgCache=await api("/api/config")}catch(e){return}const c=lastSt&&lastSt.cfg;if(!c){$("rmsg").textContent="Keine Einstellungen von der Mini (nicht verbunden?)";return}
+const tmax=Math.floor(cnt2c(400,1)*2)/2;$("rthr").min=-10;$("rthr").max=tmax;$("rthr").value=c.tThr;$("ren").checked=!!c.en;$("rbuf").value=bufMin(c.smp);
+updR()}
+const bufMin=smp=>Math.round(256*smp/60),bufSmp=m=>Math.min(10,Math.max(1,Math.round(m*60/256)));
+function updR(){const m=+$("rbuf").value,r=bufMin(bufSmp(m));$("vbuf").textContent="Standard: 21 min"+(m&&r!==m?" · gespeichert wird "+r+" min":"")}
+$("rbuf").oninput=updR;
+const rBad=t=>{$("rmsg").textContent=t;$("rmsg").className="msg bad"};
+$("rsave").onclick=async()=>{const t=+$("rthr").value,m=+$("rbuf").value,tx=+$("rthr").max;
+if($("rthr").value===""||!(t>=-10&&t<=tx)){rBad("Schwelle: −10 bis "+fmt(tx)+" °C");return}
+if($("rbuf").value===""||!(m>=4&&m<=43)){rBad("Pufferzeit: 4 bis 43 min");return}
+$("rmsg").textContent="speichere…";$("rmsg").className="msg";try{const r=await api("/api/mini",{op:"save",en:$("ren").checked?1:0,tthr:t,smp:bufSmp(m)});
+$("rmsg").textContent=r.ok?"Gespeichert. Die Mini hat die Werte übernommen.":"Die Mini hat einen Wert abgelehnt ("+r.reply+")";$("rmsg").className="msg "+(r.ok?"ok":"bad");await poll();fillRegel()}catch(e){$("rmsg").textContent=e.message;$("rmsg").className="msg bad"}};
+$("rdef").onclick=async()=>{if(!await DEMO.ask("Regelung der Mini auf Standardwerte setzen? Ab Mini 0.1.5 heißt das: Automatik aus (nur messen), Schwelle 1 °C, Pufferzeit 21 min."))return;try{await api("/api/mini",{op:"def"});await poll();fillRegel();$("rmsg").textContent="Standardwerte gesetzt."}catch(e){$("rmsg").textContent=e.message}};
+$("tgo").onclick=()=>{const s=lastSt;if(!s||!s.mini)return;const n=+$("tdur").value;if(!(Number.isInteger(n)&&n>=1&&n<=1440)){DEMO.say("Dauer: 1 bis 1440 Minuten (ganze Minuten)");return}tCmd(tState(s.mini,s.cfg).next,n)};
+$("tdur").oninput=()=>{const n=+$("tdur").value;$("tdurh").textContent=n>=60&&n<=1440?"(= "+dur(n*60)+")":"(1 bis 1440 min = 24 h)"};
+$("tstop").onclick=tStop;
+$("rclr").onclick=async()=>{try{await api("/api/mini",{op:"clr"});DEMO.say("Puffer neu gefüllt.")}catch(e){DEMO.say(e.message)}};
+function txpView(){const ap=$("cmode").value==="1";$("ctxp").classList.toggle("hide",ap);$("ctxa").classList.toggle("hide",!ap)}
+$("cmode").addEventListener("change",txpView);
+async function loadSystem(){let c;try{c=await api("/api/config")}catch(e){return}cfgCache=c;$("cmode").value=c.mode;$("cssid").value=c.ssid;$("cwp").value="";$("cwp").placeholder=c.wpSet?"unverändert":"nicht gesetzt";
+$("ctxp").value=c.txp;txpView();$("cname").value=c.name;$("cmh").value=c.mqHost;$("cmport").value=c.mqPort;$("cmu").value=c.mqUser;$("cmp").value="";$("cmp").placeholder=c.mpSet?"unverändert":"nicht gesetzt";
+$("cwpc").checked=$("cmpc").checked=false;$("cwpcl").classList.toggle("hide",!c.wpSet);$("cmpcl").classList.toggle("hide",!c.mpSet);
+$("cmpre").value=c.mqPrefix;$("cmint").value=c.mqInt;$("cmcmd").checked=c.mqCmd;for(let i=0;i<3;i++){$("cn"+i).value=c.ch[i].n;$("cr"+i).value=c.ch[i].r25;$("cb"+i).value=c.ch[i].b}$("crpd").value=c.rpd;
+const s=lastSt||await api("/api/status");$("fwA").textContent=s.addon.fw;$("fwM").textContent=s.mini.ver||"?";
+const e=s.erc,t=s.ercTotal;kv("kvErr",[["Fühler unplausibel",e[0]+" seit Start · "+t[0]+" gesamt"],["Knoten folgt dem DAC nicht",e[1]+" seit Start · "+t[1]+" gesamt"],["DAC antwortet nicht",e[2]+" seit Start · "+t[2]+" gesamt"]]);
+miniState();loadMdfCfg()}
+$("csave").onclick=async()=>{const p={mode:$("cmode").value,ssid:$("cssid").value,txp:$("ctxp").value,name:$("cname").value,mqHost:$("cmh").value,mqPort:$("cmport").value,mqUser:$("cmu").value,
+mqPrefix:$("cmpre").value,mqInt:$("cmint").value,mqCmd:$("cmcmd").checked?1:0,rpd:$("crpd").value};for(let i=0;i<3;i++){p["n"+i]=$("cn"+i).value;p["r"+i]=$("cr"+i).value;p["b"+i]=$("cb"+i).value}
+if($("cwp").value)p.wp=enc($("cwp").value);else if($("cwpc").checked)p.wpClear=1;if($("cmp").value)p.mp=enc($("cmp").value);else if($("cmpc").checked)p.mpClear=1;
+try{const r=await api("/api/config",p);$("cmsg").textContent=r.wifi?"Gespeichert. Das Addon verbindet sich neu; die Seite ist ggf. unter einer anderen Adresse erreichbar.":"Gespeichert.";$("cmsg").className="msg ok"}catch(e){$("cmsg").textContent=e.message;$("cmsg").className="msg bad"}};
+async function loadMdfCfg(){let d;try{d=await api("/api/mdf")}catch(e){return}const c=d.cfg;$("mshow").checked=!!c.show;$("mcal").checked=!!c.calOk;
+$("mrate").value=c.rate;$("mdrop").value=c.drop;$("mfloor").value=c.floorC;$("mto").value=c.timeout;$("mout").value=c.outMax;$("mhe").value=c.heatEvapK;$("mhh").value=c.heatHotK}
+$("msave").onclick=async()=>{if($("mshow").checked&&!await DEMO.ask("Manuelle Abtauung (Alpha) freischalten? Nutzung auf eigene Gefahr."))return;
+try{await api("/api/mdf",{op:"cfg",show:$("mshow").checked?1:0,calOk:$("mcal").checked?1:0,rate:$("mrate").value,drop:$("mdrop").value,floorC:$("mfloor").value,
+timeout:$("mto").value,outMax:$("mout").value,heatEvapK:$("mhe").value,heatHotK:$("mhh").value});await loadMdfCfg();$("msmsg").textContent="Gespeichert. Werte außerhalb der Grenzen bleiben unverändert.";$("msmsg").className="msg ok"}
+catch(e){$("msmsg").textContent=e.message;$("msmsg").className="msg bad"}};
+$("npwbtn").onclick=async()=>{const a=$("npw1").value;if(a.length<8){$("npwmsg").textContent="Mindestens 8 Zeichen.";return}if(a!==$("npw2").value){$("npwmsg").textContent="Die Passwörter stimmen nicht überein.";return}
+try{const n=await (await fetch("/api/nonce")).json();if(!n.salt)throw new Error("Keine Antwort vom Addon, Passwort nicht geändert.");const h=sha(n.salt+":"+a);await api("/api/passwd",{h:enc(h)});$("npwmsg").textContent="Passwort geändert.";$("npw1").value=$("npw2").value=""}catch(e){$("npwmsg").textContent=e.message}};
+$("fbtn").onclick=async()=>{if(!await DEMO.ask("Addon wirklich zurücksetzen? WLAN, MQTT und Passwort gehen verloren."))return;try{const c=await challenge(s=>pwHash(s,$("fpw").value));
+await api("/api/factory",{n:c.n,r:c.r});$("fmsg").textContent="Zurückgesetzt, das Addon startet neu.";}catch(e){$("fmsg").textContent=e.message==="falsch"?"Passwort falsch.":e.message}};
+async function upload(path,file){const fd=new FormData();fd.append("f",file,file.name);const r=await fetch(path,{method:"POST",headers:{"X-S":tok},body:fd});let j={};try{j=await r.json()}catch(e){}
+if(r.status===401){expired();throw new Error("login")}if(!r.ok)throw new Error(j.err||("Fehler "+r.status));return j}
+$("upAbtn").onclick=async()=>{const f=$("upA").files[0];if(!f)return;$("upAmsg").textContent="lade hoch und prüfe…";$("upAgo").classList.add("hide");
+try{const r=await upload("/api/up/addon",f);$("upAmsg").innerHTML=(r.arxd?"ARXD-Addon-Firmware <b>"+r.ver+"</b>":"<span class='warn'>Keine ARXD-Firmware. Trotzdem aufspielen?</span>")+" · "+Math.round(r.size/1024)+" KB, Prüfsumme in Ordnung.";
+$("upAgo").classList.remove("hide")}catch(e){$("upAmsg").textContent=e.message}};
+$("upAgo").onclick=async()=>{try{await api("/api/up/addon/apply",{});$("upAmsg").textContent="Neustart mit der neuen Firmware… Seite in ca. 20 s neu laden.";$("upAgo").classList.add("hide")}catch(e){$("upAmsg").textContent=e.message}};
+$("upMbtn").onclick=async()=>{const f=$("upM").files[0];if(!f)return;$("upMmsg").textContent="lade hoch und prüfe…";$("upMgo").classList.add("hide");
+try{const r=await upload("/api/up/mini",f);$("upMmsg").innerHTML=(r.arxd?"ARXD-Mini-Firmware <b>"+r.ver+"</b>":"<span class='warn'>Keine ARXD-Firmware. Trotzdem aufspielen?</span>")+" · "+r.bytes+" Bytes, Bootloader enthalten.";
+$("upMgo").classList.remove("hide")}catch(e){$("upMmsg").textContent=e.message}};
+async function miniFlash(restore){try{await api("/api/up/mini/apply",restore?{restore:1}:{});$("upMgo").classList.add("hide");$("upMrest").classList.add("hide");miniState(true)}catch(e){$("upMmsg").textContent=e.message}}
+$("upMgo").onclick=()=>miniFlash(false);$("upMrest").onclick=()=>{};
+async function miniState(follow){let s;try{s=await api("/api/up/mini/state")}catch(e){return}const bar=$("upMbar");
+if(s.state==="running"||s.state==="wait"){bar.classList.remove("hide");bar.firstChild.style.width=s.p+"%";$("upMmsg").textContent=s.step+" · "+s.p+" %";setTimeout(()=>{if(cur==="system")miniState(true)},700);return}
+bar.classList.add("hide");if((follow||s.state==="failed")&&s.result)$("upMmsg").innerHTML="<span class='"+(s.state==="done"?"ok":"bad")+"'>"+s.result+"</span>";$("upMrest").classList.toggle("hide",!(s.canRestore&&s.state==="failed"))}
+async function doLogin(){$("lmsg").textContent="";const pw=$("lpw").value;try{const n=await (await fetch("/api/nonce")).json();if(n.locked)throw new Error("Zu viele Fehlversuche, gesperrt für "+Math.ceil(n.locked/60)+" min");
+const H=pwHash(n.salt,pw),r=hex(sha(n.n+":"+H));const res=await fetch("/api/login",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({n:n.n,r:r,t:Math.floor(Date.now()/1000)})});
+const j=await res.json();if(!res.ok)throw new Error(j.err==="falsch"?"Passwort falsch.":j.err&&j.err.startsWith("gesperrt")?"Zu viele Fehlversuche, bitte warten.":(j.err||"Fehler"));
+tok=j.tok;skey=hex(sha("k:"+n.n+":"+H));sessionStorage.setItem("tok",tok);sessionStorage.setItem("key",skey);$("lpw").value="";show("status")}catch(e){$("lmsg").textContent=e.message}}
+$("lbtn").onclick=doLogin;$("lpw").onkeydown=e=>{if(e.key==="Enter")doLogin()};
+$("mbtn").onclick=async()=>{$("mmsg").textContent="";try{const c=await challenge(()=>hex(sha("demo:"+$("mpw").value)));
+const res=await fetch("/api/master",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({n:c.n,r:c.r})});const j=await res.json();
+if(!res.ok)throw new Error(j.err==="falsch"?"Generalpasswort falsch.":(j.err||"Fehler"));$("mpw").value="";await start()}catch(e){$("mmsg").textContent=e.message;$("mmsg").className="msg bad"}};
+$("sbtn").onclick=async()=>{const a=$("spw1").value;if(a.length<8){$("smsg").textContent="Mindestens 8 Zeichen.";return}if(a!==$("spw2").value){$("smsg").textContent="Die Passwörter stimmen nicht überein.";return}
+try{const n=await (await fetch("/api/nonce")).json();if(!n.salt)throw new Error("Keine Antwort vom Addon, Passwort nicht gesetzt.");const res=await fetch("/api/setup",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({h:pwHash(n.salt,a),mode:$("smode").value})});
+const j=await res.json();if(!res.ok)throw new Error(j.err||"Fehler");$("lpw").value=a;$("spw1").value=$("spw2").value="";await doLogin();if(!tok)show("login");else if($("smode").value==="0")show("system")}catch(e){$("smsg").textContent=e.message}};
+async function start(){try{info=await (await fetch("/api/info")).json()}catch(e){return}Q(".nm").forEach(x=>x.textContent=info.name+" · WLAN-Addon");$("hname").textContent=info.name;
+if(!info.master)$("toMaster").classList.add("hide");
+if(!info.pwSet){if(info.setup){$("sleft").textContent=Math.ceil(info.setupLeft/60)+" min";show("setup")}else show("closed");return}
+if(tok){try{await api("/api/status",null,{noLogout:1});show("status");return}catch(e){tok="";sessionStorage.clear()}}show("login")}
+start();
+</script></body></html>
