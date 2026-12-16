@@ -106,7 +106,7 @@ label{display:block;font-size:13px;font-weight:600;margin:12px 0 6px}input[type=
   function status() {
     const lim = S.now / 1000 - 86400, sta = C.mode === 0;
     return {
-      mini: { conn: true, ver: "0.1.7", t: Math.round(S.up), mode: S.mode, flags: (S.en ? 0 : 4) | (S.byp ? 32 : 0) | (S.df ? 64 : 0) | (S.ramp ? 128 : 0),
+      mini: { conn: true, ver: "0.1.8", t: Math.round(S.up), mode: S.mode, flags: (S.en ? 0 : 4) | (S.byp ? 32 : 0) | (S.df ? 64 : 0) | (S.ramp ? 128 : 0),
         real: cnt(S.real), node: cnt(S.node), s2: cnt(tOut()), s6: cnt(tHot()), target: cnt(S.node), dac: cnt(S.node) * 4, max: cnt(S.max), thr: cnt(S.thr),
         byp: Math.ceil(S.byp), emu: Math.ceil(S.emu), hasEmu: true, ramp: S.ramp, hasMdf: true, mdf: S.mdf ? S.mdf.phase : 0, mdfS: S.mdf ? Math.round(S.mdf.t * 60) : 0,
         timerEnd: S.timerEnd && { kind: S.timerEnd.kind, expired: S.timerEnd.expired, ts: Math.round(S.timerEnd.at / 1000), agoS: ago(S.timerEnd.at) },
@@ -116,7 +116,7 @@ label{display:block;font-size:13px;font-weight:600;margin:12px 0 6px}input[type=
       cfg: { en: S.en, thr: cnt(S.thr), smp: S.smp, bufMin: bufMin(), tThr: S.thr }, names: C.ch.map(c => c.n), ev: S.ev.slice(0, 10), erc: [0, 0, 0], ercTotal: [0, 0, 0],
       net: { mode: C.mode, sta, ssid: C.ssid, rssi: sta ? -61 - Math.round(2 * Math.sin(S.min / 7)) : null, staG: true, ip: "192.168.178.57", ap: !sta, apG: true, apSsid: "ARXD-DEMO",
         apIp: "192.168.4.1", apClients: 1, mqtt: !C.mqHost ? "nicht eingerichtet" : !sta ? "aus" : C.mqCmd ? "verbunden · Befehle erlaubt" : "verbunden · nur lesen" },
-      addon: { fw: "0.1.9", name: C.name, up: S.up, time: Math.round(S.now / 1000), tsrc: "Demo", fault: false, heap: 180000,
+      addon: { fw: "0.1.10", name: C.name, up: S.up, time: Math.round(S.now / 1000), tsrc: "Demo", fault: false, heap: 180000,
         pw: { reason: "eingeschaltet", code: 1, boots: 0, brown: 0, now: { up: S.up, n: 1, sumMs: 16, maxMs: 16, agoMs: 1 }, last: null } },
       isp: { busy: false }
     };
@@ -126,7 +126,7 @@ label{display:block;font-size:13px;font-weight:600;margin:12px 0 6px}input[type=
     const hard = !!M.calOk, o = tOut(), h = tHot();
     return { cfg: Object.assign({}, M), plan: { floorC: r1(floorC()), stepS: r1(5.6 / M.rate) }, checks: [
       { id: "show", text: "In den Einstellungen freigeschaltet", ok: !!M.show, hard: true, val: "" },
-      { id: "mini", text: "Mini verbunden, Firmware ab 0.1.6", ok: true, hard: true, val: "0.1.7" },
+      { id: "mini", text: "Mini verbunden, Firmware ab 0.1.6", ok: true, hard: true, val: "0.1.8" },
       { id: "idle", text: "Keine manuelle Abtauung läuft", ok: !S.mdf, hard: true, val: "" },
       { id: "fault", text: "Kein Fehler gemeldet", ok: true, hard: true, val: "" },
       { id: "df", text: "Letzte Abtauung mindestens 20 min her", ok: !S.df && sinceMin() >= 20, hard: true, val: S.df ? "läuft" : sinceMin() + " min" },
@@ -144,7 +144,7 @@ label{display:block;font-size:13px;font-weight:600;margin:12px 0 6px}input[type=
         const en = +g("en") ? 1 : 0; S.thr = r1(lim(g("tthr"), -10, 5.5, S.thr)); S.smp = lim(g("smp"), 1, 10, S.smp);
         if (en !== S.en) { if (S.byp) endTimer("byp", false); if (S.emu) endTimer("emu", false); S.en = en; }
       } else if (op === "def") { Object.assign(S, DEF, { byp: 0, emu: 0 }); }
-      else if (op === "byp" || op === "emu") { if (v > 0) { if (S.mdf) return { body: { ok: false, reply: "Abtauung läuft" } }; S[op] = v; S.timerEnd = null; } else if (S[op]) endTimer(op, false); }
+      else if (op === "byp" || op === "emu") { if (v > 0) { if (S.mdf || S[op === "byp" ? "emu" : "byp"]) return { body: { ok: false, reply: "ERR," + op.toUpperCase() } }; S[op] = v; S.en = op === "byp" ? 1 : 0; if (op === "byp" && S.mode === "E") S.leave = true; S.timerEnd = null; } else if (S[op]) endTimer(op, false); }
       else if (op === "clr") { S.buf = [S.real]; S.enter = true; }
       step(0.001); return { body: { ok: true, reply: "OK" } };
     }
@@ -171,7 +171,7 @@ label{display:block;font-size:13px;font-weight:600;margin:12px 0 6px}input[type=
     return NO;
   }
   const get = {
-    "/api/info": () => ({ name: C.name, fw: "0.1.9", pwSet: true, setup: false, setupLeft: 0, master: true }), "/api/status": status, "/api/config": () => C, "/api/mdf": mdf,
+    "/api/info": () => ({ name: C.name, fw: "0.1.10", pwSet: true, setup: false, setupLeft: 0, master: true }), "/api/status": status, "/api/config": () => C, "/api/mdf": mdf,
     "/api/hist": () => ({ step: 60, real: S.hr, node: S.hn }), "/api/nonce": () => ({ n: "00", salt: "00", locked: 0 }),
     "/api/up/mini/state": () => ({ state: "idle", p: 0, step: "", result: "", canRestore: false })
   };
@@ -246,8 +246,8 @@ label{display:block;font-size:13px;font-weight:600;margin:12px 0 6px}input[type=
 <div class="param"><div><b>Schwelle</b><span class="hint">Emuliert wird nur, solange das Puffer-Maximum darunter liegt. Erlaubt −10 °C bis ca. +5 °C.</span></div><div class="pin"><input type="number" id="rthr" step="0.5"><span>°C</span><span class="std">Standard: 1,0 °C</span></div></div>
 <div class="param"><div><b>Pufferzeit</b><span class="hint">So lange wird der wärmste Wert gehalten. 4 bis 43 min, in Schritten von ca. 4 min. Höchstens 43 min, damit echte Vereisung rechtzeitig abgetaut wird.</span></div><div class="pin"><input type="number" id="rbuf" min="4" max="43" step="1"><span>min</span><span class="std" id="vbuf">Standard: 21 min</span></div></div>
 <div style="display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:10px"><button class="b" id="rdef">Mini auf Standardwerte</button><button class="b p" id="rsave">Speichern</button></div><div class="msg" id="rmsg"></div></div>
-<div class="card"><h2 id="th">Auf Zeit</h2><p class="hint" style="margin:0 0 12px" id="thint"></p>
-<div id="tidle" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><input type="number" id="tdur" min="1" max="1440" step="1" value="120" style="width:100px"><span>Minuten</span><span class="hint" id="tdurh">(1 bis 1440 min = 24 h)</span><button class="b p" id="tgo">Starten</button></div>
+<div class="card"><h2 id="th">Auf Zeit</h2><p class="hint" style="margin:0 0 12px;white-space:pre-line" id="thint"></p>
+<div id="tidle" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><input type="number" id="tdur" min="1" max="1440" step="1" value="120" style="width:100px"><span>Minuten</span><span class="hint" id="tdurh">(1 bis 1440 min = 24 h)</span><button class="b p" id="tbyp">Bypass auf Zeit starten</button><button class="b p" id="temu">Emulation auf Zeit starten</button></div>
 <div id="trun" class="hide" style="display:flex;gap:16px;flex-wrap:wrap;align-items:center"><div><div class="v" id="trem" style="margin:0"></div><div class="hint" id="tend"></div></div><button class="b" id="tstop">Beenden</button></div>
 <div class="msg" id="tmsg"></div></div>
 <div class="card hide" id="mcard" style="border:2px solid #d96b00"><h2>Alpha: manuelle Abtauung</h2>
@@ -327,23 +327,23 @@ function dur(s){s=Math.floor(s);const d=Math.floor(s/86400),h=Math.floor(s%86400
 function kv(id,rows){$(id).innerHTML=rows.map(r=>"<tr><td>"+r[0]+"</td><td"+(r[2]?" class='"+r[2]+"'":"")+">"+r[1]+"</td></tr>").join("")}
 function flagsText(f){const t=[];if(f&1)t.push("Fühler unplausibel");if(f&2)t.push("Knoten folgt dem DAC nicht");if(f&4)t.push("Automatik aus");if(f&16)t.push("DAC antwortet nicht");if(f&32)t.push("Bypass auf Zeit");if(f&64)t.push("Abtauung läuft");if(f&128)t.push("Übergang läuft");return t}
 const tName={byp:"Bypass auf Zeit",emu:"Emulation auf Zeit"};
-function tState(m,c){const kind=m.byp?"byp":m.emu?"emu":null;return {kind,rem:m.byp||m.emu,next:(c?c.en:1)?"byp":"emu"}}
+const verGe=(v,a)=>{const x=(v||"").split(".").map(Number),y=a.split(".").map(Number);for(let i=0;i<3;i++)if((x[i]||0)!==y[i])return(x[i]||0)>y[i];return true};
+function tState(m){const kind=m.byp?"byp":m.emu?"emu":null;return {kind,rem:m.byp||m.emu}}
 const endAt=min=>new Date(DEMO.now()+min*60000).toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"});
 function tEndText(te){const when=te.ts?new Date(te.ts*1000).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})+" Uhr":"vor "+dur(te.agoS);
 return tName[te.kind]+(te.expired?" ist abgelaufen":" wurde beendet")+" ("+when+")."+(te.kind==="emu"?" Die Daikin sieht wieder den echten Fühler.":" Die Automatik regelt wieder.")}
 const tRecent=(te,t)=>te&&!t.kind&&te.agoS<86400;
-function updTimer(){const s=lastSt;if(!s||!s.mini)return;const m=s.mini,t=tState(m,s.cfg),k=t.kind||t.next;
-if(!t.kind&&(!m.conn||!s.cfg)){$("th").textContent="Auf Zeit";$("thint").textContent="Mini nicht verbunden. Je nach Automatik der Mini gibt es hier Bypass auf Zeit (Automatik an) oder Emulation auf Zeit (Automatik aus).";
-$("tidle").classList.remove("hide");$("trun").classList.add("hide");$("tgo").disabled=true;$("tmsg").textContent="";return}
-$("th").textContent=tName[k];
-$("thint").textContent=k==="byp"?"Die Daikin sieht für die gewählte Dauer den echten Fühler. Danach schaltet die Automatik von selbst wieder ein, auch nach Stromausfall. Beide Wechsel laufen ohne Sprung."
-:"Die Automatik läuft für die gewählte Dauer. Danach geht die Platine von selbst zurück in den Werkszustand (Bypass). Beide Wechsel laufen ohne Sprung. Nach einem Stromausfall bleibt sie im Bypass.";
-const noEmu=!t.kind&&k==="emu"&&!m.hasEmu;
-$("tidle").classList.toggle("hide",!!t.kind);$("trun").classList.toggle("hide",!t.kind);$("tgo").disabled=noEmu||!m.conn||!!m.mdf;
+function updTimer(){const s=lastSt;if(!s||!s.mini)return;const m=s.mini,t=tState(m),ok=m.conn&&s.cfg,both=verGe(m.ver,"0.1.8");
+$("th").textContent=t.kind?tName[t.kind]:"Auf Zeit";
+$("thint").textContent=t.kind==="byp"?"Die Daikin erhält den Wert des echten Fühlers. Danach läuft die Emulation (Automatik an), auch nach einem Stromausfall. Der Wechsel läuft ohne Sprung."
+:t.kind==="emu"?"Die Emulation läuft. Danach geht es zurück in den Bypass (Automatik aus), nach einem Stromausfall sofort. Der Wechsel läuft ohne Sprung."
+:"Bypass auf Zeit: danach läuft die Emulation (Automatik an).\nEmulation auf Zeit: danach gilt der Bypass (Automatik aus).\nBeides geht jederzeit, egal was gerade eingestellt ist. Das Danach gilt auch nach einem Stromausfall.";
+$("tidle").classList.toggle("hide",!!t.kind);$("trun").classList.toggle("hide",!t.kind);
+$("tbyp").disabled=!ok||!!m.mdf||(!both&&!s.cfg.en);$("temu").disabled=!ok||!!m.mdf||!m.hasEmu||(!both&&!!s.cfg.en);
 if(t.kind){$("trem").textContent="noch "+dur(t.rem*60);$("tend").textContent="endet gegen "+endAt(t.rem)+" Uhr"}
-$("tmsg").textContent=noEmu?"Emulation auf Zeit braucht Mini-Firmware 0.1.5 oder neuer.":tRecent(m.timerEnd,t)?tEndText(m.timerEnd):""}
-async function tCmd(op,v){try{const r=await api("/api/mini",{op,v});if(!r.ok)DEMO.say("Die Mini hat abgelehnt ("+r.reply+").");await poll();updTimer()}catch(e){DEMO.say(e.message)}}
-function tStop(){const s=lastSt;if(!s||!s.mini)return;if(s.mini.mdf){mStop();return}const t=tState(s.mini,s.cfg);if(t.kind)tCmd(t.kind,0)}
+$("tmsg").textContent=!ok?"Mini nicht verbunden.":!both&&!t.kind?"Mit dieser Mini-Firmware geht nur "+(s.cfg.en?"Bypass":"Emulation")+" auf Zeit. Für beides die Mini auf 0.1.8 oder neuer aktualisieren.":tRecent(m.timerEnd,t)?tEndText(m.timerEnd):""}
+async function tCmd(op,v){try{const r=await api("/api/mini",{op,v});if(!r.ok)DEMO.say("Die Mini hat abgelehnt ("+r.reply+").");await poll();if(lastSt&&lastSt.cfg)$("ren").checked=!!lastSt.cfg.en;updTimer()}catch(e){DEMO.say(e.message)}}
+function tStop(){const s=lastSt;if(!s||!s.mini)return;if(s.mini.mdf){mStop();return}const t=tState(s.mini);if(t.kind)tCmd(t.kind,0)}
 const mRes={R:"Die Daikin hat abgetaut",T:"Keine Reaktion der Daikin bis zum Timeout",A:"Abgebrochen",F:"Wegen eines Fehlers beendet"};
 function mText(r){const when=r.ts?new Date(r.ts*1000).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})+" Uhr":"vor "+dur(r.agoS);
 return "Manuelle Abtauung ("+when+"): "+(mRes[r.res]||r.res)+" nach "+dur(r.durS)+(r.res==="R"?". Die Daikin sah dabei "+fmtC(r.tSeesReact)+", der echte Tauscher hatte "+fmtC(r.tEvapMin)+", außen "+fmtC(r.tOut)+".":". Zuletzt sah die Daikin "+fmtC(r.tSeesEnd)+".")}
@@ -378,7 +378,7 @@ else if(m.mode==="E"){title=m.emu?"Emulation auf Zeit":"Emulation aktiv";text=(m
 else if(m.mode==="F"){title="Fehler – Bypass";text="Die Mini hat einen Fehler erkannt ("+(flagsText(m.flags).join(", ")||"Regelung")+") und schaltet für 60 s auf den echten Fühler, danach neuer Versuch.";col="#b3261e"}
 else{title="Bypass";text=m.byp?"Bypass auf Zeit, noch "+dur(m.byp*60)+". Die Daikin sieht den echten Fühler.":m.emu?"Emulation auf Zeit, noch "+dur(m.emu*60)+". Gerade sieht die Daikin den echten Fühler: Das Puffer-Maximum ("+fmtC(m.tMax)+") liegt über der Schwelle ("+fmtC(m.tThr)+").":(m.flags&4?"Automatik ist aus. Die Daikin sieht den echten Fühler.":"Die Daikin sieht den echten Fühler. Das Puffer-Maximum ("+fmtC(m.tMax)+") liegt über der Schwelle ("+fmtC(m.tThr)+").");col="#5c6573"}
 $("stitle").textContent=title;$("stext").textContent=text;$("sdot").style.background=col;
-const tt=tState(m,c);$("tBtn").classList.toggle("hide",!tt.kind&&!m.mdf);if(m.mdf)$("tBtn").textContent="Manuelle Abtauung abbrechen";else if(tt.kind)$("tBtn").textContent=tName[tt.kind]+" beenden";
+const tt=tState(m);$("tBtn").classList.toggle("hide",!tt.kind&&!m.mdf);if(m.mdf)$("tBtn").textContent="Manuelle Abtauung abbrechen";else if(tt.kind)$("tBtn").textContent=tName[tt.kind]+" beenden";
 const nm=mRecent(m)&&(!tRecent(m.timerEnd,tt)||m.mdfLast.agoS<m.timerEnd.agoS),nt=tRecent(m.timerEnd,tt);
 $("snote").classList.toggle("hide",!nm&&!nt);if(nm)$("snote").textContent=mText(m.mdfLast);else if(nt)$("snote").textContent=tEndText(m.timerEnd);
 $("t0").textContent=fmtC(m.tOut);$("t1").textContent=fmtC(m.tEvap);$("t2").textContent=fmtC(m.tSees);$("t3").textContent=fmtC(m.tHot);
@@ -426,7 +426,8 @@ if($("rbuf").value===""||!(m>=4&&m<=43)){rBad("Pufferzeit: 4 bis 43 min");return
 $("rmsg").textContent="speichere…";$("rmsg").className="msg";try{const r=await api("/api/mini",{op:"save",en:$("ren").checked?1:0,tthr:t,smp:bufSmp(m)});
 $("rmsg").textContent=r.ok?"Gespeichert. Die Mini hat die Werte übernommen.":"Die Mini hat einen Wert abgelehnt ("+r.reply+")";$("rmsg").className="msg "+(r.ok?"ok":"bad");await poll();fillRegel()}catch(e){$("rmsg").textContent=e.message;$("rmsg").className="msg bad"}};
 $("rdef").onclick=async()=>{if(!await DEMO.ask("Regelung der Mini auf Standardwerte setzen? Ab Mini 0.1.5 heißt das: Automatik aus (nur messen), Schwelle 1 °C, Pufferzeit 21 min."))return;try{await api("/api/mini",{op:"def"});await poll();fillRegel();$("rmsg").textContent="Standardwerte gesetzt."}catch(e){$("rmsg").textContent=e.message}};
-$("tgo").onclick=()=>{const s=lastSt;if(!s||!s.mini)return;const n=+$("tdur").value;if(!(Number.isInteger(n)&&n>=1&&n<=1440)){DEMO.say("Dauer: 1 bis 1440 Minuten (ganze Minuten)");return}tCmd(tState(s.mini,s.cfg).next,n)};
+const tGo=op=>{const n=+$("tdur").value;if(!(Number.isInteger(n)&&n>=1&&n<=1440)){DEMO.say("Dauer: 1 bis 1440 Minuten (ganze Minuten)");return}tCmd(op,n)};
+$("tbyp").onclick=()=>tGo("byp");$("temu").onclick=()=>tGo("emu");
 $("tdur").oninput=()=>{const n=+$("tdur").value;$("tdurh").textContent=n>=60&&n<=1440?"(= "+dur(n*60)+")":"(1 bis 1440 min = 24 h)"};
 $("tstop").onclick=tStop;
 $("rclr").onclick=async()=>{try{await api("/api/mini",{op:"clr"});DEMO.say("Puffer neu gefüllt.")}catch(e){DEMO.say(e.message)}};
