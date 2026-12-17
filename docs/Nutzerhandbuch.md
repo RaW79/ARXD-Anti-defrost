@@ -125,9 +125,9 @@ Es liegt ebenfalls auf Netzpotential und gehört in sein geschlossenes Gehäuse.
 
 - **Betriebszustand:** Emulation, Originalzustand (Bypass) oder Fehler, mit kurzer Erklärung.
 - **Fühler** in der Reihenfolge der Pins am Stecker S90: Außenluft (Pin 1-2), Verdampfer (Pin 3-4, echter
-  Wert und der Wert, den die Daikin sieht), Heißgas/Druckrohr (Pin 5-6). Die Namen sind nach Daikin-Handbuch
-  vorbelegt und unter „System“ änderbar. Die Zuordnung von Pin 1-2 und 5-6 ist vermutet: Der Heißgasfühler
-  wird bei laufendem Verdichter deutlich wärmer als außen.
+  Wert und der Wert, den die Daikin sieht), Heißgas/Druckrohr (Pin 5-6). Die Belegung folgt
+  dem Daikin-Schaltplan (R1T, R2T, R3T), die Namen sind unter „System“ änderbar. Der Heißgasfühler wird bei
+  laufendem Verdichter deutlich wärmer als außen.
 - **Verlauf** der letzten Stunden.
 - **Auf Zeit:** Läuft ein Bypass oder eine Emulation auf Zeit, zeigt die Statusseite die Restzeit und einen
   Knopf zum Beenden. Nach Ablauf steht dort 24 h lang ein Hinweis, wann der Timer geendet hat.
@@ -141,8 +141,8 @@ Es liegt ebenfalls auf Netzpotential und gehört in sein geschlossenes Gehäuse.
 | Automatik | an / aus | aus | aus = Originalzustand, nur messen. Erst einschalten, wenn die Messwerte einige Tage plausibel aussehen |
 | Schwelle | −10 … +5 °C | 1,0 °C | emuliert wird nur unterhalb |
 | Pufferzeit | 4 … 43 min | 21 min | so lange wird der wärmste Wert gehalten |
-| Bypass auf Zeit | 1 … 1440 min | – | nur bei Automatik an; danach automatisch wieder Automatik, auch nach Stromausfall |
-| Emulation auf Zeit | 1 … 1440 min | – | nur bei Automatik aus; danach automatisch zurück in den Werkszustand (Bypass), nach Stromausfall sofort |
+| Bypass auf Zeit | 1 … 1440 min | – | jederzeit startbar; danach läuft die Emulation (Automatik an), auch nach Stromausfall |
+| Emulation auf Zeit | 1 … 1440 min | – | jederzeit startbar; danach Werkszustand (Bypass, Automatik aus), nach Stromausfall sofort |
 | Puffer leeren | – | – | füllt den Puffer mit dem aktuellen Wert |
 
 Der Werksstandard steht unter jedem Feld. Die Einstellungen werden in der Mini gespeichert und gelten
@@ -158,10 +158,9 @@ höchstens bis 8 K unter den echten Wert, nicht unter −15 °C), bis die Daikin
 wärmer wird, sieht die Daikin sofort den echten Fühler und beendet die Abtauung selbst. Reagiert sie nicht, geht
 der Wert nach 25 min ohne Sprung zurück. Den Ablauf steuert die Mini, auch wenn das WLAN ausfällt.
 
-Gestartet werden kann nur, wenn die Mini keinen Fehler meldet, die letzte Abtauung mindestens 20 min her ist
-und der Tauscher kälter als die Schwelle ist. Außentemperatur (höchstens 3 °C) und Wärmepumpenbetrieb sind
-zunächst nur Warnungen. Pflicht werden sie, wenn auf der Seite „System“ „Fühlerbelegung bestätigt“ angehakt ist.
-Das erst tun, wenn geprüft ist, welcher Fühler die Außenluft misst. Läuft gerade ein Bypass oder eine Emulation
+Gestartet werden kann nur, wenn die Mini keinen Fehler meldet, die letzte Abtauung mindestens 20 min her ist,
+der Tauscher kälter als die Schwelle ist, es außen höchstens 3 °C hat (einstellbar) und die Anlage im
+Wärmepumpenbetrieb läuft. Läuft gerade ein Bypass oder eine Emulation
 auf Zeit, läuft der Timer weiter. Nach der Abtauung gilt wieder, was er vorgibt.
 
 Die Werte sind unerprobte Startwerte aus dem Forum. Nur ausprobieren, wenn Sie danebenstehen und das Außengerät
@@ -171,14 +170,15 @@ beobachten können. Nach jedem Versuch zeigt die Statusseite, ob und bei welchem
 
 ![System](bilder/webui_3_system.png)
 
-- **WLAN:** Netzwerk, Passwort, Sendeleistung (Standard: mittel. Höher braucht mehr Strom aus der Daikin).
+- **WLAN:** Netzwerk, Passwort, Sendeleistung (Standard: niedrig. Höher braucht mehr Strom aus der Daikin.
+  Der Access Point sendet immer mit niedriger Leistung).
 - **MQTT:** Broker, Zugangsdaten, Topic-Präfix, Sendeintervall. **Standard: nur lesen.** Mit „Befehle über
   MQTT erlauben“ lassen sich die Einstellungen auch über MQTT ändern. Dann kann das jeder mit Zugang zum
   Broker.
 - **Fühler und Kalibrierung:** Namen und Kennwerte der Fühler, nur für die Anzeige in °C.
 - **Firmware-Updates** für Addon und Mini. Während eines Mini-Updates (ca. 30 s) sieht die Daikin den echten
   Fühler, die Einstellungen bleiben erhalten.
-- **Alpha: manuelle Abtauung:** freischalten (Standard: aus), „Fühlerbelegung bestätigt“, Absenkrate, Untergrenze,
+- **Alpha: manuelle Abtauung:** freischalten (Standard: aus), Absenkrate, Untergrenze,
   Timeout und Freigabebedingungen.
 - **Passwort ändern.**
 

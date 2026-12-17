@@ -30,15 +30,15 @@ ADC-Counts 0..1023 (höher = wärmer). Die °C-Werte hängen an der Kalibrierung
 
 | Feld | Bedeutung |
 |---|---|
-| `conn` | Mini antwortet (letzte Telemetrie jünger als 3 s) |
+| `conn` | Mini antwortet (letzte Telemetrie jünger als 3 s). Antwortet sie nicht, kommt ab Addon 0.1.4 im selben Takt eine kurze Nachricht mit `conn` = false, `mode` = `-` und allen Temperaturen `null`, ohne die übrigen Felder |
 | `ver` | Firmware der Mini |
 | `t` | Laufzeit der Mini in s |
 | `mode` | `B` Bypass (Daikin sieht den echten Fühler), `E` Emulation, `F` Fehler |
 | `flags` | Bitfeld, dezimal, Bedeutung der Bits siehe unten |
 | `real` / `tEvap` | **echter** Verdampferfühler |
 | `node` / `tSees` | **Wert, den die Daikin gerade sieht** (in Emulation der vorgespielte, sonst der echte) |
-| `s2` / `tOut` | S90 Pin 1-2, vermutlich Außenluft (noch zu bestätigen) |
-| `s6` / `tHot` | S90 Pin 5-6, vermutlich Heißgas/Druckrohr (noch zu bestätigen; wird nur gemessen) |
+| `s2` / `tOut` | S90 Pin 1-2, Außenluft (R1T) |
+| `s6` / `tHot` | S90 Pin 5-6, Heißgas/Druckrohr (R3T; wird nur gemessen) |
 | `target` | Sollwert der Emulation |
 | `dac` | Ausgangscode des DAC (0..4095) |
 | `max` / `tMax` | Maximum des Ringpuffers |
@@ -90,7 +90,8 @@ Verdampfer steigt von unter ca. +1 °C innerhalb von 10 min auf über ca. +8 °C
 +1 °C. **`ON` kommt also erst einige Minuten nach dem tatsächlichen Abtaubeginn**, sobald der Tauscher über
 +8 °C liegt. Bleibt er länger als 20 min warm, gilt das nicht als Abtauung, und es kommt `OFF` ohne Zählung.
 
-Die Erkennung läuft in jeder Betriebsart, auch im Bypass und bei Automatik aus.
+Die Erkennung läuft in jeder Betriebsart, auch im Bypass und bei Automatik aus. Verliert das Addon die Verbindung zur
+Mini, meldet es `OFF` (ab Addon 0.1.4).
 
 ## `<p>/event`
 
@@ -109,11 +110,13 @@ Die meisten Ereignisse enthalten zusätzlich die aktuellen Temperaturen `tOut`, 
 | `timer_start` | `kind` (`byp`/`emu`), `min` | Bypass auf Zeit bzw. Emulation auf Zeit gestartet |
 | `timer_end` | `kind`, `expired`, `mode` | Timer zu Ende. `expired` = abgelaufen (sonst vorzeitig beendet). `mode` = Betriebsart danach; nach einer Emulation auf Zeit zunächst noch `E` mit Rampe |
 | `mini_restart` | `lostDefrost`, `lostTimer`, `lostMdf`, `mode` | Mini neu gestartet (Laufzeit kleiner geworden). `lostDefrost`, `lostTimer` bzw. `lostMdf` = eine laufende Abtauung, ein laufender Timer bzw. eine manuelle Abtauung ging dabei verloren |
-| `mdf_start` | `source` (`web`/`mqtt`), `forced`, `floorC`, `rateK`, `stepS`, `timeoutMin` + Temperaturen | Manuelle Abtauung gestartet (ALPHA). `forced` = Warnungen (Außen/Wärmepumpenbetrieb) wurden übergangen. `floorC` = Untergrenze |
+| `mdf_start` | `source` (`web`/`mqtt`), `floorC`, `rateK`, `stepS`, `timeoutMin` + Temperaturen | Manuelle Abtauung gestartet (ALPHA). `floorC` = Untergrenze |
 | `mdf_reacted` | `durS`, `tSeesReact`, `tEvapMin`, `tSeesEnd`, `tOutReact` + Temperaturen | **Die Daikin hat abgetaut.** `tSeesReact` = was sie sah, als der echte Tauscher am kältesten war (kurz danach hat sie entschieden). `tEvapMin` = kältester echter Tauscher, `tOutReact` = Außenluft zu diesem Zeitpunkt. `durS` = Dauer bis zur Reaktion |
 | `mdf_timeout` | wie `mdf_reacted` | Keine Reaktion bis zum Timeout, der Wert geht mit Rampe zurück |
 | `mdf_aborted` | wie `mdf_reacted` | abgebrochen (Weboberfläche, `cmd/mdf` = 0, Wechsel der Automatik, Werkseinstellung der Mini) |
 | `mdf_fault` | wie `mdf_reacted` | wegen eines Fehlers beendet (Fühler, DAC, Knoten folgt nicht) |
+| `cmd_rejected` | `topic` | Befehl nicht ausgeführt, der Wert war keine gültige Zahl (ab Addon 0.1.4) |
+| `cmd_dropped` | `count` | So viele Befehle gingen verloren, weil zu viele auf einmal kamen (ab Addon 0.1.4) |
 | `mdf_refused` | `source`, `check` | Start abgelehnt. `check` = erste nicht erfüllte Bedingung (`show`, `mini`, `idle`, `fault`, `df`, `cold`, `out`, `heat`) |
 
 **Schwelle der Daikin ermitteln:** `mdf_reacted` mit `tSeesReact` und `tOutReact` über mehrere Versuche sammeln. Die
@@ -138,12 +141,19 @@ Die kommen von außen (z. B. Shelly, Wetterstation) in dieselbe Datenbank.
 | `<p>/set/en` | `0` / `1` | Automatik aus (nur messen) / an |
 | `<p>/set/thr` | °C | Schwelle (Grenze in der Mini: ca. +5 °C) |
 | `<p>/set/smp` | 1..10 | Abtastintervall in s |
-| `<p>/cmd/byp` | Minuten | Bypass auf Zeit, `0` beendet ihn. Nur bei Automatik an |
-| `<p>/cmd/emu` | Minuten | Emulation auf Zeit, `0` beendet sie. Nur bei Automatik aus |
+| `<p>/cmd/byp` | Minuten | Bypass auf Zeit, danach Emulation (stellt die Automatik auf an). `0` beendet ihn. Vor Mini 0.1.8 nur bei Automatik an |
+| `<p>/cmd/emu` | Minuten | Emulation auf Zeit, danach Bypass (stellt die Automatik auf aus). `0` beendet sie. Vor Mini 0.1.8 nur bei Automatik aus |
 | `<p>/cmd/clr` | beliebig | Ringpuffer mit dem aktuellen Wert füllen |
-| `<p>/cmd/mdf` | `1` / `0` | Manuelle Abtauung starten / abbrechen (ALPHA, auf eigene Gefahr). Nur wenn sie auf der Systemseite freigeschaltet ist. Alle Bedingungen müssen erfüllt sein, Warnungen lassen sich hier nicht übergehen. Ablehnung kommt als Ereignis `mdf_refused` |
+| `<p>/cmd/mdf` | `1` / `0` | Manuelle Abtauung starten / abbrechen (ALPHA, auf eigene Gefahr). Nur wenn sie auf der Systemseite freigeschaltet ist. Alle Bedingungen müssen erfüllt sein. Ablehnung kommt als Ereignis `mdf_refused` |
 
 Die Mini prüft alle Grenzen selbst. Unzulässige Werte lehnt sie ab.
+
+Ab Addon 0.1.4 gilt außerdem:
+
+- Die Nachricht muss eine Zahl sein, bei `set/en` und `cmd/mdf` genau `0` oder `1`. Texte wie `ON` oder leere
+  Nachrichten werden abgelehnt (`cmd_rejected`). Ausnahme ist `cmd/clr`.
+- **Befehle ohne Retain senden.** Gespeicherte (retained) Befehle beachtet das Addon nicht, sonst liefen sie bei jedem
+  Verbinden erneut.
 
 ## Beispiel: Shelly schaltet bei Abtauung einen Ausgang
 
