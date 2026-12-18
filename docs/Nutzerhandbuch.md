@@ -12,7 +12,7 @@ Stand 2026-12-18. Gilt für die Hardware v0.1 mit Mini-Firmware 0.1.8 und Addon-
 - Einbau, Ausbau und jedes Öffnen der Gehäuse nur bei **spannungsfreier Anlage**: Sicherung bzw.
   Hauptschalter aus, gegen Wiedereinschalten sichern, mindestens 10 Minuten warten (Kondensatoren der
   Daikin entladen sich).
-- Mini und Addon nur in ihren **geschlossenen Gehäusen** betreiben. Keine Verbindung zu Metallteilen oder
+- Mini und Addon nur in **geschlossenen, isolierenden Gehäusen** betreiben. Keine Verbindung zu Metallteilen oder
   zum Gehäuse der Wärmepumpe.
 - **USB an der Mini** nur am Tisch oder im eingebauten Zustand **ausschließlich über eine galvanische
   USB-Trennung** (z. B. ADuM3160), siehe Abschnitt 5a. Ohne Trennung besteht **Lebensgefahr**.
@@ -28,7 +28,7 @@ Stand 2026-12-18. Gilt für die Hardware v0.1 mit Mini-Firmware 0.1.8 und Addon-
 | Gehäuse der Mini (Unterteil und Deckel) | 3D-Druck, Kunstharz |
 | Kabel 1, 6-polig | Mini → Daikin-Platine, Buchse S90 |
 | Kabel 2, 2-polig | Mini → Daikin-Platine, Buchse S50 |
-| WLAN-Addon (optional) | programmiert |
+| WLAN-Addon (optional) | programmiert, **ohne Gehäuse** (siehe Abschnitt 6) |
 | Kabel 3, 8-polig, ummantelt (optional) | Mini → WLAN-Addon |
 | 4 Schrauben M3 × 25 | halten Deckel und Platine (schneiden ihr Gewinde selbst) |
 
@@ -133,8 +133,46 @@ Blinken). Das ist dort normal.
 ### Anschließen
 
 Das Addon wird mit Kabel 3 an die Mini angeschlossen (Addon-Buchse **J1**) und von der Mini versorgt.
-Es liegt ebenfalls auf Netzpotential und gehört in sein geschlossenes Gehäuse.
-**[offen: Gehäuse und Montage des Addons]**
+Es liegt ebenfalls auf **Netzpotential** und muss vor der Inbetriebnahme in ein geschlossenes, isolierendes Gehäuse.
+
+**Gehäuse (nicht im Lieferumfang):** Das Gehäuse für das Addon wählt und montiert der Käufer selbst, z. B.:
+
+- einen **Abzweigkasten** aus Kunststoff mit Kabelverschraubung, oder
+- eine **Abzweigdose** aus Kunststoff mit weichen Membran-Einführungen: Die Membran **unten** einschneiden und das
+  Kabel hindurchführen. Ist die Einführung groß genug, passt der Stecker durch den Schnitt und muss nicht zerlegt
+  werden. Den Schnitt nur so groß wie nötig machen, damit die Membran am Kabel anliegt. Sie hält das Kabel nicht
+  fest, deshalb innen z. B. mit einem Kabelbinder gegen Zug sichern.
+
+Darauf achten:
+
+- **Nur Kunststoff**, auch bei Verschraubung und Befestigung. Metall schirmt das WLAN ab und könnte Netzpotential
+  führen.
+- Innen genug Platz für die Platine (56 × 42 mm) samt Stecker und Kabel. Die Platine so befestigen, dass sie sich
+  nicht bewegt und nicht am Boden aufliegt.
+- Das Kabel gegen Zug sichern, Kabeleinführung nach unten.
+- **Kondenswasser:** Auch in einem dichten Gehäuse (z. B. IP65) schlägt sich bei Temperaturwechseln Feuchtigkeit
+  nieder und kann dann nicht ablaufen. Besser ist oft eine kleine Bohrung (2–3 mm) an der tiefsten Stelle des
+  Gehäuses. Durch sie darf nichts im Inneren berührbar sein. Die angegebene Schutzart gilt mit Bohrung nicht mehr.
+
+**Kabel 3 durch eine Kabelverschraubung führen** (bei der Abzweigdose meist nicht nötig): Der 8-polige Stecker (JST XA) ist gut 20 mm breit und passt nicht
+durch eine kleine Verschraubung. Er lässt sich aber an einem Ende abnehmen, sodass z. B. eine M16-Verschraubung
+reicht (Klemmbereich passend zum Kabel, Außendurchmesser ca. 5 mm):
+
+1. Das Kabel an beiden Enden abziehen, nur bei **spannungsfreier Anlage**.
+2. **Reihenfolge der Aderfarben notieren** und den Stecker von beiden Seiten fotografieren, mit Lage der Rastnase.
+   Das andere Kabelende bleibt unverändert und dient als Vergleich.
+3. Den schwarzen Sicherungsclip auf der Kabelseite des weißen Steckergehäuses vorsichtig abziehen und aufheben.
+   Dann mit einer Stecknadel die kleine Rastzunge jedes Kontakts eindrücken und die Ader mit dem aufgecrimpten
+   Kontakt nach hinten aus dem Steckergehäuse ziehen. Nicht mit Gewalt ziehen.
+4. Das Kabel durch Verschraubung und Bohrung führen.
+5. Die Kontakte in **derselben Reihenfolge und Richtung** wieder einschieben, bis sie einrasten. Sitzt einer locker,
+   die Rastzunge vorsichtig etwas aufbiegen. An jeder Ader leicht ziehen, sie darf sich nicht lösen.
+   Danach den Sicherungsclip wieder aufstecken.
+6. **Vor dem Anschließen prüfen:** Das Kabel ist 1:1 belegt, Pin 1 führt also auf Pin 1 bis Pin 8 auf Pin 8. Mit
+   einem Durchgangsprüfer kontrollieren. Vertauschte Adern können Mini und Addon zerstören.
+
+**Montageort:** Für guten WLAN-Empfang möglichst nicht an oder in Metallgehäusen. Das Addon ist dauerhaft der
+Witterung ausgesetzt, daher möglichst geschützt vor Schlagregen und direkter Sonne anbringen.
 
 ### Ersteinrichtung
 

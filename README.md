@@ -78,7 +78,8 @@ Gehäuse aus Kunstharz (3D-Druck), Kabelausgänge unten, Warnhinweis auf dem Dec
 ### WLAN-Addon (optional)
 
 Wird per Kabel an die Mini gesteckt. Es zeigt alle Messwerte an, erlaubt Einstellungen und Firmware-Updates
-und sendet die Daten per MQTT. Platine 56 × 42 mm.
+und sendet die Daten per MQTT. Platine 56 × 42 mm. Das Addon wird **ohne Gehäuse** geliefert, ein passendes
+Kunststoffgehäuse wählt der Käufer selbst (Hinweise im [Nutzerhandbuch](docs/Nutzerhandbuch.md)).
 
 ![WLAN-Addon](docs/bilder/addon_platine.png)
 
@@ -122,7 +123,7 @@ Die Regelung basiert auf dem Prinzip aus
 ## Sicherheit
 
 - **Die Masse der Daikin-Platine liegt auf Netzpotential.** Mini und Addon sind im eingebauten Zustand
-  **nicht berührungssicher**. Sie werden nur in den geschlossenen, isolierenden Gehäusen betrieben.
+  **nicht berührungssicher**. Sie werden nur in geschlossenen, isolierenden Gehäusen betrieben.
 - Einbau und Ausbau nur bei **spannungsfreier Anlage**.
 - USB an der Mini im eingebauten Zustand **nur über eine galvanische USB-Trennung** (z. B. ADuM3160).
 - Die Flash-Schnittstelle des Addons **nur am Tisch**, nie im eingebauten Zustand.
