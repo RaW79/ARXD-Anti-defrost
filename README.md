@@ -2,8 +2,12 @@
 
 Nachrüstmodul gegen unnötige Abtauzyklen der Daikin-Außeneinheit **ARXD 25/35** (Innengerät ATXD) im Heizbetrieb.
 
-> **Status (Dezember 2026):** Hardware v0.1, Firmware Mini 0.1.6 und WLAN-Addon 0.1.3. Eine erste
-> Kleinserie ist gefertigt, beide Platinen laufen am Tisch. Der Feldtest an der Anlage steht aus.
+> **Status (18. Dezember 2026):** Hardware v0.1, Firmware Mini 0.1.8 und WLAN-Addon 0.1.11.
+> Die erste Kleinserie (20 Minis, 20 Addons) ist gefertigt und mit diesem vorgesehenen Auslieferungsstand
+> programmiert. Mini und Addon laufen am Tisch erfolgreich zusammen. Die Stromaufnahme ist am Tisch überprüft,
+> der Betrieb als Access Point und im Heim-WLAN ist darauf optimiert (802.11b generell deaktiviert);
+> empfohlen ist das Heim-WLAN.
+> Der Feldtest an der Anlage steht aus.
 > Dieses Repository informiert über Funktion und Bedienung.
 >
 > **Keine Plug-&-Play-Lösung.** Das Modul greift in die Regelung der Außeneinheit ein. Es ist für Nutzer
@@ -79,7 +83,10 @@ und sendet die Daten per MQTT. Platine 56 × 42 mm.
 
 ## Weboberfläche
 
-Die Bilder zeigen die Oberfläche der Firmware 0.1.3 mit Beispielwerten.
+Die Bilder zeigen die Oberfläche der Firmware 0.1.11 mit Beispielwerten.
+
+**[Bedienbare Demo im Browser](https://raw79.github.io/ARXD-Anti-defrost/demo/)**: dieselbe Oberfläche mit
+simulierten Werten, ohne Gerät zum Ausprobieren.
 
 | Status | Regelung |
 |---|---|

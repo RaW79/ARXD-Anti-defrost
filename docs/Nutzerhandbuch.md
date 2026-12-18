@@ -1,6 +1,6 @@
 # Nutzerhandbuch ARXD Anti-defrost
 
-Stand 2026-12-15. Gilt für die Hardware v0.1 mit Mini-Firmware 0.1.6 und Addon-Firmware 0.1.3.
+Stand 2026-12-18. Gilt für die Hardware v0.1 mit Mini-Firmware 0.1.8 und Addon-Firmware 0.1.11.
 
 > Die Version 0.1 ist an der Anlage noch nicht erprobt. Angaben, die erst bei der Inbetriebnahme
 > festgelegt werden, sind mit **[offen]** markiert.
@@ -114,7 +114,12 @@ Es liegt ebenfalls auf Netzpotential und gehört in sein geschlossenes Gehäuse.
 2. Mit dem Handy oder Laptop verbinden und **`http://192.168.4.1`** öffnen.
 3. **Ein eigenes Passwort für die Weboberfläche festlegen.** Ohne Passwort geht es nicht weiter. Das geht nur
    in den ersten 15 Minuten nach dem Einschalten. Ist die Zeit abgelaufen, die Anlage aus- und wieder einschalten.
-4. Auf der Seite „System“ das Heim-WLAN eintragen und speichern.
+4. Betriebsart wählen: **Heim-WLAN (empfohlen)**, dann auf der Seite „System“ das Heim-WLAN eintragen und
+   speichern. „Nur Access Point“ ist für Anlagen ohne erreichbares WLAN gedacht: Der Hotspot bleibt dann dauerhaft
+   an und braucht deutlich mehr Strom aus der Daikin als der Betrieb im Heim-WLAN.
+   In beiden Betriebsarten ist **802.11b generell deaktiviert**, weil es lange mit hohem Strom sendet. Router
+   und Handys, die nur 802.11b können, verbinden sich daher nicht; aktuelle Geräte (802.11g/n) sind nicht betroffen.
+   Die Statusseite zeigt dazu „ohne 802.11b“.
 5. Das Addon verbindet sich mit dem Heim-WLAN. Die Adresse im Heimnetz zeigt der Router, das Addon meldet sich
    dort als `arxd-XXXX`. Findet es das Heim-WLAN nicht, öffnet es nach dem Einschalten für höchstens 30 Minuten
    wieder den Hotspot.
@@ -160,7 +165,7 @@ der Wert nach 25 min ohne Sprung zurück. Den Ablauf steuert die Mini, auch wenn
 
 Gestartet werden kann nur, wenn die Mini keinen Fehler meldet, die letzte Abtauung mindestens 20 min her ist,
 der Tauscher kälter als die Schwelle ist, es außen höchstens 3 °C hat (einstellbar) und die Anlage im
-Wärmepumpenbetrieb läuft. Läuft gerade ein Bypass oder eine Emulation
+Heizbetrieb läuft. Läuft gerade ein Bypass oder eine Emulation
 auf Zeit, läuft der Timer weiter. Nach der Abtauung gilt wieder, was er vorgibt.
 
 Die Werte sind unerprobte Startwerte aus dem Forum. Nur ausprobieren, wenn Sie danebenstehen und das Außengerät
@@ -170,8 +175,9 @@ beobachten können. Nach jedem Versuch zeigt die Statusseite, ob und bei welchem
 
 ![System](bilder/webui_3_system.png)
 
-- **WLAN:** Netzwerk, Passwort, Sendeleistung (Standard: niedrig. Höher braucht mehr Strom aus der Daikin.
-  Der Access Point sendet immer mit niedriger Leistung).
+- **WLAN:** Betriebsart (Heim-WLAN empfohlen, siehe Ersteinrichtung), Netzwerk, Passwort, Sendeleistung
+  (Standard: niedrig. Höher braucht mehr Strom aus der Daikin. Der Access Point sendet immer mit niedriger
+  Leistung).
 - **MQTT:** Broker, Zugangsdaten, Topic-Präfix, Sendeintervall. **Standard: nur lesen.** Mit „Befehle über
   MQTT erlauben“ lassen sich die Einstellungen auch über MQTT ändern. Dann kann das jeder mit Zugang zum
   Broker.
