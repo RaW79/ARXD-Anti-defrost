@@ -60,13 +60,14 @@ Timer und Abläufe steuert die Mini selbst, sie laufen auch weiter, wenn das WLA
 
 ### Mini
 
-Das eigentliche Modul. Es wird aus der 5-V-Versorgung der Daikin-Fühler gespeist (ca. 20–25 mA) und arbeitet
+Das eigentliche Modul. Es wird aus der 5-V-Versorgung der Daikin-Fühler gespeist (ca. 30 mA) und arbeitet
 eigenständig, auch ohne WLAN. Platine 64 × 50 mm.
 
-**Ohne WLAN-Addon** läuft die Mini mit ihren festen Einstellungen (Werksstandard bzw. zuletzt gespeicherte
-Werte). Änderungen über die USB-Buchse sind möglich, erfordern aber Detailkenntnis und im eingebauten Zustand
-zwingend eine **galvanische USB-Trennung, z. B. mit einem ADuM3160**. Ohne Trennung besteht **Lebensgefahr**,
-weil die Mini auf Netzpotential liegt. Für Einstellungen im Betrieb ist das WLAN-Addon vorgesehen.
+Für Einstellungen im laufenden Betrieb ist das **WLAN-Addon** vorgesehen. Ab Werk ist die Automatik **aus**, die
+Mini misst dann nur. Einmal über das Addon eingeschaltet, arbeitet sie mit den gespeicherten Einstellungen auch
+**ohne Addon** dauerhaft weiter. Änderungen über die USB-Buchse sind möglich, erfordern aber Detailkenntnis und im
+eingebauten Zustand zwingend eine **galvanische USB-Trennung, z. B. mit einem ADuM3160**. Ohne Trennung besteht
+**Lebensgefahr**, weil die Mini auf Netzpotential liegt.
 
 ![Mini](docs/bilder/mini_platine.png)
 

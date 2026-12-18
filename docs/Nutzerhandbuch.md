@@ -84,12 +84,11 @@ der Daikin-Platine stecken. Danach ist die Anlage im Auslieferungszustand.
 
 ## 5a. Betrieb ohne WLAN-Addon
 
-Ohne Addon arbeitet die Mini mit ihren **festen Einstellungen**: dem Werksstandard (Schwelle 1,0 °C,
-Pufferzeit 21 min) bzw. den zuletzt gespeicherten Werten. Für den normalen Betrieb ist
-nichts weiter nötig.
+Für Einstellungen im laufenden Betrieb ist das **WLAN-Addon** vorgesehen.
 
-Änderungen ohne Addon sind über die **USB-Buchse** der Mini möglich, erfordern aber **Detailkenntnis**
-(serielle Befehle) und sind nicht Teil dieses Handbuchs.
+Ab Werk ist die Automatik **aus**: Die Mini misst nur, die Daikin sieht den echten Fühler. Eingeschaltet wird sie
+über das WLAN-Addon. Danach arbeitet die Mini mit den gespeicherten Einstellungen auch **ohne Addon** dauerhaft
+weiter, auch nach einem Stromausfall.
 
 > ⚠️ **Lebensgefahr:** Die Mini liegt im eingebauten Zustand auf Netzpotential. Ein USB-Kabel verbindet
 > dieses Potential direkt mit dem angeschlossenen Rechner und dessen Gehäuse. Im eingebauten Zustand darf
@@ -97,7 +96,37 @@ nichts weiter nötig.
 > Auch dann bleiben Mini, Trennmodul-Eingangsseite und Kabel bis zum Trennmodul berührungsgefährlich.
 > Ohne Trennung nur am Tisch, mit der Mini **nicht** an der Daikin.
 
-Für Einstellungen im laufenden Betrieb ist das WLAN-Addon vorgesehen.
+Änderungen ohne Addon sind über die **USB-Buchse** der Mini möglich, erfordern aber **Detailkenntnis**
+(serielle Befehle).
+
+**Verbinden:** Die Mini meldet sich am Rechner als serielle Schnittstelle. Mit einem seriellen Terminal öffnen
+(z. B. dem seriellen Monitor der Arduino IDE, 115200 Baud, Zeilenende „Neue Zeile“). Die Mini sendet jede Sekunde
+eine Messzeile, die mit `$AD` beginnt.
+
+**Befehle:** Jeder Befehl beginnt mit `$` und wird mit der Eingabetaste abgeschickt, in Großbuchstaben und ohne
+Leerzeichen.
+
+| Einstellung | Befehl | Bereich | Werksstandard |
+|---|---|---|---|
+| Automatik | `$SET,EN,1` (an) / `$SET,EN,0` (aus) | 0 oder 1 | 0 (aus, nur messen) |
+| Schwelle | `$SET,THR,350` | 0 … 400 (Rohwert, höher = wärmer; 350 ≈ 1 °C, 400 ≈ 5 °C) | 350 |
+| Pufferzeit | `$SET,SMP,5` | 1 … 10 (5 ≈ 21 min, 10 ≈ 43 min) | 5 |
+
+| Aktion | Befehl |
+|---|---|
+| Einstellungen anzeigen | `$GET` |
+| Firmware-Version anzeigen | `$VER` |
+| Bypass auf Zeit, danach Automatik **an** | `$BYP,120` (1 … 1440 min, `$BYP,0` beendet) |
+| Emulation auf Zeit, danach Automatik **aus** | `$EMU,120` (1 … 1440 min, `$EMU,0` beendet) |
+| Werksstandard wiederherstellen (Automatik aus) | `$DEF` |
+
+**Antwort:** Auf `$GET`, `$DEF` und jede geänderte Einstellung antwortet die Mini mit
+`$CFG,<Automatik>,<Schwelle>,<Hysterese>,<Pufferwert>`, ab Werk also `$CFG,0,350,0,5`, gefolgt von `*` und einer
+Prüfsumme. Die Hysterese bleibt auf 0. `$ERR` bedeutet: Befehl unbekannt, Wert außerhalb des Bereichs oder gerade
+nicht möglich. Einstellungen werden sofort dauerhaft gespeichert, die Restzeit von Bypass und Emulation auf Zeit nicht.
+
+Am Tisch ohne angeschlossene Fühler zeigt die Mini nach dem Einschalten der Automatik einen Fehler (schnelles
+Blinken). Das ist dort normal.
 
 ## 6. WLAN-Addon
 
@@ -231,7 +260,7 @@ Im Zweifel: **SW1 auf OFF** oder Rückbau (Abschnitt 4). Dann arbeitet die Anlag
 | | Mini | WLAN-Addon |
 |---|---|---|
 | Mikrocontroller | ATmega32U4 | ESP32-C3 |
-| Versorgung | aus der Daikin-5V, ca. 20–25 mA | über die Mini, begrenzt auf ca. 120–160 mA |
+| Versorgung | aus der Daikin-5V, ca. 30 mA | über die Mini, begrenzt auf ca. 120–160 mA |
 | Platine | 64 × 50 mm | 56 × 42 mm |
 | Anschlüsse | Fühler-Kabelbaum, S90, S50, Addon | Mini |
 | Schutzlack | ja | ja |
