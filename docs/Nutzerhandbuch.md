@@ -2,7 +2,8 @@
 
 Stand 2026-12-27. Gilt für die Hardware v0.1 mit Mini-Firmware 1.0.0 und Addon-Firmware 1.0.0.
 
-> Die Hardware v0.1 ist im Feldtest: Seit dem 24.12.2026 läuft ein erstes Gerät an einer Anlage.
+> Getestet am Tisch und seit dem 24.12.2026 an einer Anlage im Heizbetrieb: Messung, Bypass, Bedienung, Updates und MQTT.
+> Emulation und Abtauung werden an dieser Anlage weiter aufgezeichnet.
 
 ## 1. Sicherheit
 

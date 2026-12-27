@@ -2,14 +2,13 @@
 
 Nachrüstmodul gegen unnötige Abtauzyklen der Daikin-Außeneinheit **ARXD 25/35** (Innengerät ATXD) im Heizbetrieb.
 
-> **Status (27. Dezember 2026):** Hardware v0.1, Firmware **1.0.0** für Mini und WLAN-Addon in Vorbereitung.
-> Die erste Kleinserie (20 Minis, 20 Addons) ist gefertigt. 1.0.0 wird das erste öffentliche Firmware-Release.
-> Die Dateien folgen hier unter [Releases](https://github.com/RaW79/ARXD-Anti-defrost/releases). Die Stromaufnahme ist am Tisch überprüft,
-> der Betrieb als Access Point und im Heim-WLAN ist darauf optimiert (802.11b generell deaktiviert);
-> empfohlen ist das Heim-WLAN.
-> Der Feldtest läuft: Seit dem 24. Dezember 2026 arbeitet ein erstes Gerät an einer Anlage. Eine Abtauung wurde dort
-> noch nicht erfasst.
-> Dieses Repository informiert über Funktion und Bedienung.
+> **Status (27. Dezember 2026):** Hardware v0.1, Firmware **1.0.0** für Mini und WLAN-Addon. Das ist das erste öffentliche
+> Release, die Dateien liegen unter [Releases](https://github.com/RaW79/ARXD-Anti-defrost/releases).
+> Die erste Kleinserie (20 Minis, 20 Addons) ist gefertigt.
+>
+> **Getestet** am Tisch und seit dem 24. Dezember 2026 an einer Anlage im Heizbetrieb: Messung, Bypass, Bedienung,
+> Updates und MQTT. Emulation und Abtauung werden an dieser Anlage weiter aufgezeichnet.
+> Die Stromaufnahme ist am Tisch überprüft, empfohlen ist der Betrieb im Heim-WLAN (802.11b ist abgeschaltet).
 >
 > **Keine Plug-&-Play-Lösung.** Das Modul greift in die Regelung der Außeneinheit ein. Es ist für Nutzer
 > gedacht, die ihre Anlage beobachten und die Werte selbst beurteilen können.
@@ -137,9 +136,17 @@ Einbau, Bedienung, Weboberfläche und Fehlersuche: **[docs/Nutzerhandbuch.md](do
 
 ## Firmware
 
-**Die Dateien für 1.0.0 sind noch nicht veröffentlicht.** Sie folgen für Mini und Addon unter
-[Releases](https://github.com/RaW79/ARXD-Anti-defrost/releases). Das Update läuft über die Weboberfläche des Addons,
-beschrieben im [Nutzerhandbuch](docs/Nutzerhandbuch.md).
+Aktuell ist **Version 1.0.0** für Mini und Addon, Download unter
+**[Releases](https://github.com/RaW79/ARXD-Anti-defrost/releases)**:
+
+| Datei | Wofür |
+|---|---|
+| `arxd_addon_1.0.0_web` | Update des Addons über die Weboberfläche |
+| `arxd_mini_1.0.0_web` | Update der Mini über die Weboberfläche des Addons (der normale Weg) |
+| `arxd_mini_1.0.0_usb` | Update der Mini über USB, ohne Addon (nur für Erfahrene) |
+
+**Zuerst das Addon, dann die Mini aktualisieren.** Beide sollen dieselbe Version haben. Die Schritte stehen im
+[Nutzerhandbuch](docs/Nutzerhandbuch.md), Abschnitt 2a.
 
 Die Dateien sind Updates für die gelieferten, bereits programmierten Module. Eine leere Mini braucht zwingend ein
 ISP-Programmiergerät (z. B. USBasp) mit zusätzlichen Konfigurationseinstellungen.
