@@ -2,8 +2,7 @@
 
 Nachrüstmodul gegen unnötige Abtauzyklen der Daikin-Außeneinheit **ARXD 25/35** (Innengerät ATXD) im Heizbetrieb.
 
-> **Status (27. Dezember 2026):** Hardware v0.1, Firmware **1.0.0** für Mini und WLAN-Addon. Das ist das erste öffentliche
-> Release, die Dateien liegen unter [Releases](https://github.com/RaW79/ARXD-Anti-defrost/releases).
+> **Status (1. Januar 2027):** Hardware v0.1, Firmware **1.0.1** für das WLAN-Addon und **1.0.0** für die Mini. Die Dateien liegen unter [Releases](https://github.com/RaW79/ARXD-Anti-defrost/releases).
 > Die erste Kleinserie (20 Minis, 20 Addons) ist gefertigt.
 >
 > **Getestet** am Tisch und seit dem 24. Dezember 2026 an einer Anlage im Heizbetrieb: Messung, Bypass, Bedienung,
@@ -100,7 +99,7 @@ Das Addon ist hier unter einem Vordach montiert. Im Freien die Kabeleinführung 
 
 ## Weboberfläche
 
-Die Bilder zeigen die Oberfläche der Firmware 1.0.0 mit Beispielwerten.
+Die Bilder zeigen die Oberfläche der Addon-Firmware 1.0.1 mit Beispielwerten.
 
 **[Bedienbare Demo im Browser](https://raw79.github.io/ARXD-Anti-defrost/demo/)**: dieselbe Oberfläche mit
 simulierten Werten, ohne Gerät zum Ausprobieren.
@@ -113,8 +112,8 @@ simulierten Werten, ohne Gerät zum Ausprobieren.
 |---|---|
 | ![System](docs/bilder/webui_3_system.png) | ![Manuelle Abtauung](docs/bilder/webui_6_manuelle_abtauung.png) |
 
-Die Oberfläche ist durch ein eigenes Passwort geschützt, nach 5 Minuten ohne Bedienung ist eine neue
-Anmeldung nötig.
+Die Oberfläche ist durch ein eigenes Passwort geschützt, nach 30 Minuten ohne Bedienung (im Access Point nach 5 Minuten)
+ist eine neue Anmeldung nötig.
 
 ## MQTT
 
@@ -136,16 +135,17 @@ Einbau, Bedienung, Weboberfläche und Fehlersuche: **[docs/Nutzerhandbuch.md](do
 
 ## Firmware
 
-Aktuell ist **Version 1.0.0** für Mini und Addon, Download unter
+Aktuell sind **Addon 1.0.1** und **Mini 1.0.0**. Jedes Release enthält immer alle Dateien, Download unter
 **[Releases](https://github.com/RaW79/ARXD-Anti-defrost/releases)**:
 
 | Datei | Wofür |
 |---|---|
-| `arxd_addon_1.0.0_web` | Update des Addons über die Weboberfläche |
+| `arxd_addon_1.0.1_web` | Update des Addons über die Weboberfläche |
 | `arxd_mini_1.0.0_web` | Update der Mini über die Weboberfläche des Addons (der normale Weg) |
 | `arxd_mini_1.0.0_usb` | Update der Mini über USB, ohne Addon (nur für Erfahrene) |
 
-**Zuerst das Addon, dann die Mini aktualisieren.** Beide sollen dieselbe Version haben. Die Schritte stehen im
+**Zuerst das Addon, dann die Mini aktualisieren.** Zeigt die Mini schon 1.0.0, ist an ihr nichts zu
+ändern. Die ersten beiden Zahlen der Version müssen bei Mini und Addon gleich sein. Die Schritte stehen im
 [Nutzerhandbuch](docs/Nutzerhandbuch.md), Abschnitt 2a.
 
 Die Dateien sind Updates für die gelieferten, bereits programmierten Module. Eine leere Mini braucht zwingend ein

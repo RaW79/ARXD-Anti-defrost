@@ -1,6 +1,6 @@
 # Nutzerhandbuch ARXD Anti-defrost
 
-Stand 2026-12-27. Gilt für die Hardware v0.1 mit Mini-Firmware 1.0.0 und Addon-Firmware 1.0.0.
+Stand 2027-01-01. Gilt für die Hardware v0.1 mit Mini-Firmware 1.0.0 und Addon-Firmware 1.0.1.
 
 > Getestet am Tisch und seit dem 24.12.2026 an einer Anlage im Heizbetrieb: Messung, Bypass, Bedienung, Updates und MQTT.
 > Emulation und Abtauung werden an dieser Anlage weiter aufgezeichnet.
@@ -40,7 +40,8 @@ Zustand der Kabel und ob die 5-V-Messung kalibriert ist.
 
 ## 2a. Firmware-Version prüfen (vor dem Einbau)
 
-**Version 1.0.0 ist das erste öffentliche Release** für Mini und WLAN-Addon. Zeigt ein Gerät eine kleinere Version
+**Aktuell sind Addon 1.0.1 und Mini 1.0.0.** Zeigt die Mini schon 1.0.0, ist an ihr nichts zu ändern; für ein Addon mit 1.0.0 wird
+das Update auf 1.0.1 empfohlen. Version 1.0.0 war das erste öffentliche Release. Zeigt ein Gerät eine kleinere Version
 (0.x), bitte **vor dem Einbau aktualisieren**. Ob das bei diesem Modul nötig ist, steht auch auf dem Handzettel. Versionen unter 1.0.0 sind Vorabstände aus der Entwicklung.
 
 **Version ablesen**
@@ -57,14 +58,14 @@ letzte darf sich unterscheiden.
 | Mini | Addon | Passt zusammen? |
 |---|---|---|
 | 1.0.0 | 1.0.0 | ja |
-| 1.0.0 | 1.0.2 | ja |
+| 1.0.0 | 1.0.1 | ja |
 | 1.0.1 | 1.1.0 | nein, Mini auf 1.1.x aktualisieren |
 | 0.x | 1.0.0 | nein, Mini aktualisieren |
 
 - Letzte Zahl höher (1.0.0 → 1.0.1): Fehler behoben, Update empfohlen.
 - Mittlere Zahl höher (1.0 → 1.1): neue Funktionen, Mini und Addon zusammen aktualisieren.
 
-**Welche Datei wofür?**
+**Welche Datei wofür?** Jedes Release enthält immer alle drei Dateien, auch wenn sich nur eine geändert hat.
 
 | Datei im Release | Wofür |
 |---|---|
@@ -266,8 +267,9 @@ Witterung ausgesetzt, daher möglichst geschützt vor Schlagregen und direkter S
 2. Mit dem Handy oder Laptop verbinden und **`http://192.168.4.1`** öffnen.
 3. **Ein eigenes Passwort für die Weboberfläche festlegen.** Ohne Passwort geht es nicht weiter. Das geht nur
    in den ersten 15 Minuten nach dem Einschalten. Ist die Zeit abgelaufen, die Anlage aus- und wieder einschalten.
-4. Betriebsart wählen: **Heim-WLAN (empfohlen)**, dann auf der Seite „System“ das Heim-WLAN eintragen und
-   speichern. „Nur Access Point“ ist für Anlagen ohne erreichbares WLAN gedacht: Der Hotspot bleibt dann dauerhaft
+4. Betriebsart wählen: **Heim-WLAN (empfohlen)**, dann auf der Seite „System“ das Heim-WLAN mit „Netze suchen“ auswählen
+   oder von Hand eintragen, Passwort eingeben und speichern. Während der Suche kann die Verbindung zum Hotspot kurz abreißen; dann wieder
+   mit `ARXD-XXXX` verbinden und noch einmal suchen. „Nur Access Point“ ist für Anlagen ohne erreichbares WLAN gedacht: Der Hotspot bleibt dann dauerhaft
    an und braucht deutlich mehr Strom aus der Daikin als der Betrieb im Heim-WLAN.
    In beiden Betriebsarten ist **802.11b generell deaktiviert**, weil es lange mit hohem Strom sendet. Router
    und Handys, die nur 802.11b können, verbinden sich daher nicht; aktuelle Geräte (802.11g/n) sind nicht betroffen.
@@ -289,7 +291,8 @@ Witterung ausgesetzt, daher möglichst geschützt vor Schlagregen und direkter S
   Wert und der Wert, den die Daikin sieht), Heißgas/Druckrohr (Pin 5-6). Die Belegung folgt
   dem Daikin-Schaltplan (R1T, R2T, R3T), die Namen sind unter „System“ änderbar. Der Heißgasfühler wird bei
   laufendem Verdichter deutlich wärmer als außen.
-- **Verlauf** der letzten Stunden.
+- **Verlauf** der letzten 6, 4, 2 oder 1 Stunden, wählbar direkt unter der Zeitachse. Die Temperaturachse passt sich den Werten an. Liegt
+  die Schwelle weit außerhalb, steht sie nur als Text mit Pfeil am Rand.
 - **Auf Zeit:** Läuft ein Bypass oder eine Emulation auf Zeit, zeigt die Statusseite die Restzeit und einen
   Knopf zum Beenden. Nach Ablauf steht dort 24 h lang ein Hinweis, wann der Timer geendet hat.
 - **Access Point offen:** Läuft der Hotspot des Addons nur als Ersatz, weil das Heim-WLAN nicht erreichbar ist, läuft hier die
@@ -347,6 +350,11 @@ Benötigtes ist eingeklappt und öffnet sich beim Antippen des Titels.
   Leistung) und **Gerätename (Hostname)**: Unter `http://<Gerätename>.local` ist die Weboberfläche neben der
   IP-Adresse erreichbar. Erlaubt sind Buchstaben ohne Umlaute, Ziffern und Bindestriche. Manche Netze (z. B.
   Gast-WLAN, VPN) leiten `.local` nicht weiter.
+  - **Netze suchen** zeigt die erreichbaren Netze mit Signalstärke, das stärkste zuerst. Antippen übernimmt den Namen. Gefunden werden nur
+    2,4-GHz-Netze, versteckte Netze von Hand eintragen. Die Seite kann während der Suche einige Sekunden hängen, die Mini regelt weiter.
+  - **Neue Zugangsdaten werden getestet:** Ist das Addon gerade im Heim-WLAN und kommt mit den neuen Daten binnen 30 s keine Verbindung
+    zustande, gelten wieder die bisherigen. Die Seite nennt dann den Grund, z. B. „Netz nicht gefunden“. Klappt es, ist das Addon
+    eventuell unter einer anderen Adresse erreichbar. Bei der Ersteinrichtung und im Hotspot werden die Daten ohne diesen Test gespeichert.
 - **MQTT:** Broker, Zugangsdaten, Topic-Präfix, Sendeintervall. **Standard: nur lesen.** Mit „Befehle über
   MQTT erlauben“ lassen sich die Einstellungen auch über MQTT ändern. Dann kann das jeder mit Zugang zum
   Broker.
@@ -355,7 +363,8 @@ Benötigtes ist eingeklappt und öffnet sich beim Antippen des Titels.
   damit zu tun ist, steht unter „Home Assistant“.
 - **Firmware-Updates** für Addon und Mini. **Zuerst das Addon, dann die Mini aktualisieren.** Während eines Mini-Updates (ca. 30 s) sieht die Daikin den echten
   Fühler, die Einstellungen bleiben erhalten.
-- **Passwort** für die Weboberfläche ändern.
+- **Passwort** für die Weboberfläche ändern. Ohne Bedienung endet die Anmeldung nach 30 Minuten, im Hotspot nach 5 Minuten. Nur Zusehen zählt
+  nicht als Bedienung.
 - **Fühler und Kalibrierung:** Namen und Kennwerte der Fühler, nur für die Anzeige in °C.
 - **Versorgung der Mini (5 V):** Anzeige und Kalibrierung, siehe „5-V-Messung kalibrieren“.
 - WLAN, MQTT und Fühler haben je einen eigenen Knopf zum Speichern. Gespeichert wird nur die jeweilige Karte.
@@ -534,6 +543,7 @@ Alle anderen lehnt das Addon ab und sendet wieder den geltenden Wert. Die manuel
 | Addon zeigt „Mini nicht verbunden“ | Kabel 3 lose | Kabel 3 an beiden Enden prüfen |
 | Messwerte schwanken stark oder sind falsch | S50 nicht gesteckt (keine Masse) | beide S50-Stecker prüfen |
 | Daikin meldet Fühlerfehler | Kabel 1 oder Kabel-Baum nicht richtig gesteckt | Steckverbindungen prüfen, im Zweifel Rückbau |
+| Addon kommt nicht ins Heim-WLAN | Passwort falsch, Netz nur mit 5 GHz oder zu schwach | „Netze suchen“ auf der Seite „System“, Passwort mit „Passwort anzeigen“ prüfen |
 | Weboberfläche nicht erreichbar | WLAN zu schwach, Addon ohne Verbindung | Sendeleistung erhöhen, Standort prüfen. Hilft das nicht, Anlage kurz spannungsfrei schalten |
 | Mini oder Addon reagiert nicht wie erwartet | Gerät hängt | Seite „System“, ganz unten „Neustart“ |
 | `http://<Gerätename>.local` geht nicht | das Netz leitet `.local` nicht weiter | IP-Adresse aus dem Router verwenden |

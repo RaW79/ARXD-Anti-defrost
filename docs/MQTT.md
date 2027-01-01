@@ -1,6 +1,6 @@
 # MQTT-Schnittstelle des WLAN-Addons
 
-Gilt für Mini und Addon ab Firmware 1.0.0. Angaben wie „ab Addon 0.1.14“ betreffen nur ältere Vorabversionen, in 1.0.0 ist alles
+Gilt für Mini und Addon ab Firmware 1.0.0, auch für Addon 1.0.1. Angaben wie „ab Addon 0.1.14“ betreffen nur ältere Vorabversionen, in 1.0.0 ist alles
 enthalten. `<p>` ist das Topic-Präfix aus der Weboberfläche (Standard `arxd/<ID>`, `<ID>` =
 letzte vier Hex-Ziffern der MAC). MQTT ist **standardmäßig nur lesend**. Befehle gehen erst, wenn in der
 Weboberfläche „Befehle über MQTT erlauben“ eingeschaltet ist. Ohne Heim-WLAN (Betriebsart „Nur Access Point“) gibt es
